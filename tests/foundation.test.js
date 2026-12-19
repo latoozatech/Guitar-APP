@@ -62,6 +62,8 @@ test('all positions toggle independently and survive both spacings and range cha
   const original = initialState();
   let state = original;
   const act = (type, value) => { state = update(state, { type, value }); };
+  act('showScale', false);
+  act('showPatterns', false);
   for (const { id } of positions) act('toggle', id);
   assert.equal(original.custom.additions.size, 0);
   act('spacing', 'realistic');
@@ -75,6 +77,8 @@ test('all positions toggle independently and survive both spacings and range cha
   assert.equal(state.custom.additions.size, 149);
   assert.ok(state.custom.additions.has('s2-f5'));
   act('clear');
+  act('showScale', true);
+  act('showPatterns', true);
   assert.deepEqual(state, original);
 });
 

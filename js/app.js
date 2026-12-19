@@ -1,7 +1,9 @@
 import { byId, fretCount, position, tuning } from './core/fretboard.js';
 import { initialState, update } from './state/app-state.js';
 import { renderBoard } from './rendering/svg-renderer.js';
-import { deriveScale, roots, scales } from './core/scales.js';
+import { roots, scales } from './core/scales.js';
+import { compose } from './rendering/layer-compositor.js';
+import { bindLayers } from './ui/layer-controls.js';
 import { bindPatterns } from './ui/pattern-controls.js';
 
 const get = id => document.getElementById(id);
@@ -10,7 +12,8 @@ const targets = get('targets');
 let state = initialState();
 let activeId = position(1, 0).id;
 let showNotes;
-let scale = deriveScale(state.music);
+let view = compose(state);
+const syncLayers = bindLayers(dispatch);
 const syncPatterns = bindPatterns(dispatch);
 
 function redraw() {
@@ -19,26 +22,24 @@ function redraw() {
   const focused = targets.contains(document.activeElement);
   activeId = position(active.string, Math.max(first, Math.min(last, active.fret))).id;
   showNotes = renderBoard(svg, state.instrument, activeId);
-  showNotes(state, scale);
+  showNotes(state, view);
   if (focused) targets.querySelector('[tabindex="0"]').focus();
 }
 
 function dispatch(type, value) {
   state = update(state, { type, value });
   if (!['first', 'last', 'spacing'].includes(type)) {
-    scale = deriveScale(state.music);
+    view = compose(state);
     syncMusic();
-    const selected = state.custom.additions;
-    showNotes(state, scale);
-    get('count').value = selected.size;
-    get('clear').disabled = !selected.size;
-    get('notes').replaceChildren(...Array.from(selected, id => {
+    showNotes(state, view);
+    const { additions, exclusions } = state.custom;
+    get('notes').replaceChildren(...[...additions, ...exclusions].map(id => {
       const note = byId.get(id);
       const chip = document.createElement('span');
       const pitch = document.createElement('strong');
-      const tone = scale.describe(note);
+      const { tone } = view.describe(note);
       pitch.textContent = tone.name + tone.octave;
-      chip.append(pitch, `String ${note.string} · Fret ${note.fret}`);
+      chip.append(pitch, `${exclusions.has(id) ? 'Excluded' : 'Added'} · String ${note.string} · Fret ${note.fret}`);
       return chip;
     }));
     return;
@@ -52,12 +53,13 @@ function dispatch(type, value) {
 }
 
 function syncMusic() {
+  syncLayers(state);
   syncPatterns(state);
   for (const [key, value] of Object.entries(state.music)) get(key).value = value;
   get('labels').value = state.display.labels;
   get('showScale').checked = state.layers.scale;
-  get('harmony').textContent = `Harmony · ${state.music.root} ${scale.harmony.toLowerCase()}`;
-  get('degrees').replaceChildren(...scale.members.map(tone => {
+  get('harmony').textContent = `Harmony · ${state.music.root} ${view.harmony.toLowerCase()}`;
+  get('degrees').replaceChildren(...view.legend.map(tone => {
     const item = document.createElement('span');
     const badge = document.createElement('b');
     badge.style.setProperty('--tone', `var(--interval-${tone.offset})`);
@@ -96,7 +98,6 @@ get('full').onclick = () => {
   state = update(state, { type: 'first', value: 0 });
   dispatch('last', fretCount);
 };
-get('clear').onclick = () => dispatch('clear');
 
 function focusCell(target) {
   targets.querySelector('[tabindex="0"]').setAttribute('tabindex', -1);

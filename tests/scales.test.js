@@ -74,7 +74,7 @@ test('AT-15: label modes and music controls preserve selections', () => {
   }
   for (const [type, value] of [['root', 'B♭'], ['scale', 'Major'], ['tonality', 'Minor'], ['showScale', false]]) {
     state = update(state, { type, value });
-    assert.deepEqual([...state.custom.additions], ['s1-f5']);
+    assert.deepEqual([...state.custom.exclusions], ['s1-f5']);
     assert.equal(update(state, { type, value: 'invalid' }), state);
   }
   assert.equal(state.layers.scale, false);

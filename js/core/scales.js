@@ -16,11 +16,12 @@ export const scales = new Map([
   ['Minor blues', { family: 'Minor', offsets: [0, 3, 5, 6, 7, 10] }]
 ]);
 
-export function deriveScale({ root, scale, tonality }) {
+export function deriveScale({ root, scale, tonality }, referenceQuality) {
   const { offsets, family } = scales.get(scale);
   const harmony = tonality === 'Auto' ? family : tonality;
   const tonic = roots.get(root);
   const tones = degrees.map((degree, offset) => {
+    if (offset === 8 && referenceQuality === 'Augmented') degree = '♯5';
     const pc = (tonic + offset) % 12;
     // The degree determines the letter even when an enharmonic name is shorter.
     const letter = letters[(letters.indexOf(root[0]) + Number(degree.at(-1)) - 1) % 7];

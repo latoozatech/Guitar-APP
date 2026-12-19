@@ -46,6 +46,9 @@
     <div class="toolbar">
       <label><input type="checkbox" id="showScale" checked> Show scale</label>
       <label><input type="checkbox" id="showPatterns" checked> Patterns</label>
+      <label><input type="checkbox" id="triads"> Triads</label>
+      <label><input type="checkbox" id="custom" checked> Custom</label>
+      <label>Interval reference <select id="reference"><option value="Scale">Scale root</option><option value="Triad">Triad root</option></select></label>
       <label>Labels <select id="labels"><option>Notes</option><option>Intervals</option><option>Both</option><option>Colors</option></select></label>
       <div class="group">Spacing
         <div class="switch" role="group" aria-label="Fret spacing">
@@ -74,16 +77,42 @@
           <g id="targets"></g>
         </svg>
       </div>
-      <div class="legend"><div id="degrees"></div></div>
+      <div class="legend"><div id="degrees"></div><span id="symbols"></span></div>
       <span id="availability" class="sr-only"></span>
-      <p id="help">Tap to toggle a selection (white ring). Use arrow keys to move and Enter or Space to select.</p>
+      <p id="help"></p>
+      <p id="merge" role="status"></p>
     </section>
-    <section class="selection" aria-labelledby="selection-title">
+    <section class="selection" aria-label="Layer settings">
       <div class="summary">
-        <h2 id="selection-title">Selected notes</h2><output id="count" aria-label="Selected positions">0</output>
-        <button id="clear" disabled>Clear selection</button>
+        <button id="triadsTab" aria-controls="triadsPanel" aria-expanded="false">Triads</button>
+        <button id="customTab" aria-controls="customPanel" aria-expanded="false">Custom Notes</button>
+        <output id="count"></output>
       </div>
-      <div id="notes"></div>
+      <div id="triadsPanel" class="panel" hidden>
+        <div class="options">
+          <label><input type="checkbox" id="triadVisible"> Show triads</label>
+          <label>Root <select id="triadRoot"></select></label>
+          <label><input type="checkbox" id="linked"> Link to key</label>
+          <label>Quality <select id="quality"></select></label>
+          <label>Display <select id="triadDisplay"><option>Notes</option><option>Connected Shapes</option></select></label>
+        </div>
+        <div class="options" role="group" aria-label="Inversions" id="selectedInversions">Inversions</div>
+        <div class="options" role="group" aria-label="String groups" id="stringGroups">String groups</div>
+      </div>
+      <div id="customPanel" class="panel" hidden>
+        <div class="options">
+          <label><input type="checkbox" id="customVisible"> Show custom notes</label>
+          <label>Key changes <select id="mode"><option>Keep Position</option><option>Transpose</option></select></label>
+          <label>Color <select id="colorMode"><option>Interval</option><option>Custom</option></select></label>
+          <input type="color" id="color" aria-label="Custom note color">
+        </div>
+        <div class="options">
+          <button id="clear">Clear Added Notes</button>
+          <button id="restore">Restore Excluded Notes</button>
+          <button id="reset">Reset All Manual Changes</button>
+        </div>
+        <div id="notes"></div>
+      </div>
     </section>
   </main>
 </body>

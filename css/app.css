@@ -1,4 +1,5 @@
 :root {
+  --triad: #84ff9d;
   --pattern-0: #469cff;
   --pattern-1: #ba79ff;
   --pattern-2: #62d873;
@@ -104,7 +105,17 @@ input[type=checkbox] { width: 21px; height: 21px; accent-color: var(--accent) }
 .selection { margin: 0 var(--gutter) 20px; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 14px 18px }
 h2 { font-size: 1.05rem }
 output { background: var(--accent-dark); border-radius: 20px; padding: 2px 10px; color: var(--accent); font-weight: 700 }
-#clear { margin-left: auto }
+.summary, .options { flex-wrap: wrap }
+.panel { border-top: 1px solid var(--line); margin-top: 12px }
+.options, .options label { display: flex; align-items: center; gap: 10px }
+.options { margin-top: 12px }
+.options label { min-height: 44px }
+.summary button[aria-expanded=true] { background: var(--accent-dark); border-color: var(--accent); color: var(--accent) }
+#merge:not(:empty) { text-align: center; color: var(--accent); margin-bottom: 12px }
+#color { width: 52px; height: 44px }
+#symbols { font-size: .9rem }
+#neck .custom-dark { fill: white }
+.hit[aria-disabled=true] { cursor: default }
 #notes { flex-wrap: wrap; gap: 8px }
 #notes:not(:empty) { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 14px }
 #notes span { padding: 6px 12px; border-radius: 8px; background: #20272d; color: var(--muted); font-size: .9rem }

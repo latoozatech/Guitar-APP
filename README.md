@@ -1,6 +1,6 @@
 # Guitar App
 
-Planning baseline 1.0 \| v0.3 Pattern systems
+Planning baseline 1.0 \| v0.4 Manual overrides and triads
 
 A tablet-first, offline guitar fretboard explorer for combining scales, patterns, triads, chords and manual notes. Guitar App is a working name.
 
@@ -19,15 +19,15 @@ From the project root, run `node server.js` and open [the local app](http://127.
 
 ## Foundation controls
 
-Tap or click a position to toggle it. Tab into the board, move with the arrow keys, jump to either end of the visible range with Home or End, and toggle with Enter or Space. Fret 0 represents open strings.
+With Custom enabled, tap or click a position to edit it. Tab into the board, move with the arrow keys, jump to either end of the visible range with Home or End, and edit with Enter or Space. Fret 0 represents open strings.
 
-Selections survive spacing, range and window size changes within the session. Narrow the fret range or scroll horizontally when the full neck exceeds the available width. Clear selection also clears positions outside the visible range. Reloading resets the session.
+Edits survive spacing, range and window size changes within the session. Narrow the fret range or scroll horizontally when the full neck exceeds the available width. Clear and reset actions also affect positions outside the visible range. Reloading resets the session.
 
 ## Scales and labels
 
 The app opens in A minor pentatonic with interval labels. Choose a key spelling and one of five scales. Auto follows the scale family, including minor harmony for minor blues. Major and Minor override the harmony readout without changing the practice scale. Chord suggestions come in v0.5.
 
-Choose Notes, Intervals, Both or Colors. The legend pairs each degree with its written note. A white ring marks a manual selection. Changing keys moves the scale while selected positions stay fixed. Turn off Show scale to isolate selections. Tapping a scale tone toggles the ring. Excluding automatic notes is planned for v0.4.
+Choose Notes, Intervals, Both or Colors. The legend shows the practice scale relative to the selected interval reference. Changing the reference changes colors and labels while keeping the same positions visible.
 
 ## Pattern systems
 
@@ -39,9 +39,19 @@ Choose Notes, Intervals, Both or Colors. The legend pairs each degree with its w
 
 Traditional position 1 starts at the sixth-string tonic in both families. Positions ascend through the five pentatonic degrees. Minor blues adds the flat fifth to those boxes. CAGED labels follow the corresponding movable root shapes. Starting at E, the shapes ascend E, D, C, A, G. Seven-note CAGED shapes extend the pentatonic skeleton with nearby scale tones. 3NPS starts on successive scale degrees on string 6 and ascends three notes per string. Each pattern repeats every twelve frets, including partial shapes at the nut and end of the neck.
 
-Choose any combination or use All and None. A shared position stays bright if any selected pattern includes it. Show scale alone displays the whole scale. Patterns alone displays the selected shapes. With both enabled, the unselected note policy controls the rest of the scale. Boundaries have a separate visibility policy and style. Manual selections always remain visible within the chosen fret range.
+Choose any combination or use All and None. A shared position stays bright if any selected pattern includes it. Show scale alone displays the whole scale. Patterns alone displays the selected shapes. With both enabled, the unselected note policy controls the rest of the scale. Boundaries have a separate visibility policy and style.
 
 The session remembers the last system for each scale and selections for each scale/system pair. New scales keep a compatible current system or use the first available one in menu order. New pairs start with all patterns enabled. Changing key preserves the pattern IDs.
+
+## Triads and custom notes
+
+Open either panel below the fretboard. Press its heading again to collapse. Layer checkboxes control visibility independently. Triads start linked to the key with Minor quality, root position and strings 1–2–3. Unlink to choose a separate root. Quality stays independent. Combine any inversions and adjacent string groups. The green ring identifies a triad tone. Connected Shapes joins adjacent visible endpoints of each voicing.
+
+The generator uses close voicings inside one octave, one of each tone and a maximum four-fret difference including open strings. The lowest MIDI pitch determines inversion. This is a reach estimate and individual comfort varies.
+
+Tap a blank or faded position to add a note (white diamond). Tap a fully visible automatic note to exclude it across layers. Tap the same position to remove an addition or restore an exclusion. Turning Custom off bypasses edits and pauses editing. The Custom Notes panel lists edits and supports separate clearing, resetting and custom fill color.
+
+Keep Position is the default. Transpose moves both kinds of edits on the same string by the shortest key change, moving up for a tritone. Positions outside frets 0–24 move one octave back into range. Coincident edits merge, with exclusions taking precedence. A message reports merged edits. Changing the key back cannot separate merged edits.
 
 ## Change control
 

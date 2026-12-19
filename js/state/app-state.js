@@ -1,15 +1,19 @@
-import { byId, fretCount } from '../core/fretboard.js';
+import { fretCount } from '../core/fretboard.js';
+import { transpose } from '../core/transposition.js';
+import { initialTriads, updateTriads, updateCustom } from './layers.js';
 import { roots, scales } from '../core/scales.js';
 import { initialPatterns, switchSystem, changePatterns } from './pattern-state.js';
 
 export function initialState() {
   return {
     music: { root: 'A', scale: 'Minor pentatonic', tonality: 'Auto' },
-    display: { labels: 'Intervals' },
-    layers: { scale: true, patterns: true },
+    display: { labels: 'Intervals', reference: 'Scale', panel: null },
+    layers: { scale: true, patterns: true, triads: false, custom: true },
+    triads: initialTriads(),
     patterns: initialPatterns('Minor pentatonic'),
     instrument: { first: 0, last: fretCount, spacing: 'uniform' },
-    custom: { additions: new Set() }
+    custom: { additions: new Set(), exclusions: new Set(), mode: 'Keep Position',
+      colorMode: 'Interval', color: '#ffad56', merged: 0 }
   };
 }
 
@@ -23,6 +27,8 @@ export function update(state, { type, value }) {
       if (type === 'scale' && !scales.has(value)) return state;
       if (type === 'tonality' && !['Auto', 'Major', 'Minor'].includes(value)) return state;
       return { ...state, music: { ...state.music, [type]: value },
+        custom: type === 'root' ? transpose(state.custom, state.music.root, value) : state.custom,
+        triads: type === 'root' && state.triads.linked ? { ...state.triads, root: value } : state.triads,
         patterns: type === 'scale' ? switchSystem(state.patterns, value) : state.patterns };
     case 'showPatterns':
       if (typeof value !== 'boolean') return state;
@@ -39,13 +45,27 @@ export function update(state, { type, value }) {
     case 'showScale':
       if (typeof value !== 'boolean') return state;
       return { ...state, layers: { ...state.layers, scale: value } };
+    case 'panel':
+      if (!['triads', 'custom'].includes(value)) return state;
+      return { ...state, display: { ...state.display, panel: state.display.panel === value ? null : value } };
+    case 'reference':
+      if (!['Scale', 'Triad'].includes(value)) return state;
+      return { ...state, display: { ...state.display, reference: value } };
+    case 'triads':
+    case 'custom':
+      if (typeof value !== 'boolean') return state;
+      return { ...state, layers: { ...state.layers, [type]: value } };
+    case 'triad':
+      return { ...state, triads: updateTriads(state.triads, value?.field, value?.choice, state.music.root) };
     case 'toggle':
-    case 'clear': {
-      const additions = new Set(state.custom.additions);
-      if (type === 'clear') additions.clear();
-      else if (!byId.has(value)) return state;
-      else if (!additions.delete(value)) additions.add(value);
-      return { ...state, custom: { ...state.custom, additions } };
+    case 'clear':
+    case 'restore':
+    case 'reset':
+    case 'mode':
+    case 'colorMode':
+    case 'color': {
+      const custom = updateCustom(state, type, value);
+      return custom === state.custom ? state : { ...state, custom };
     }
     case 'spacing':
       if (!['uniform', 'realistic'].includes(value)) return state;

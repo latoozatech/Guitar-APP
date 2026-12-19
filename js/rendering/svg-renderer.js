@@ -1,7 +1,6 @@
 import { byId, positions, tuning } from '../core/fretboard.js';
 import { layout, rowHeight } from './geometry.js';
 import { labelsFor } from '../core/scales.js';
-import { patternView, noteOpacity } from '../core/patterns.js';
 import { drawBoundaries } from './pattern-boundaries.js';
 
 const inlays = new Set([3, 5, 7, 9, 12, 15, 17, 19, 21, 24]);
@@ -67,6 +66,7 @@ export function renderBoard(svg, instrument, activeId) {
   targets.replaceChildren();
   const fills = drawNeck(drawing, columns, width);
   const outlines = element(drawing, 'g', {});
+  const connections = element(drawing, 'g', {});
   const markers = element(drawing, 'g', {});
   const cells = new Map();
   for (const note of positions) {
@@ -83,29 +83,50 @@ export function renderBoard(svg, instrument, activeId) {
     cells.set(note.id, { x, y, target, openLabel });
   }
 
-  return function showNotes(state, scale) {
-    const { shapes, active } = patternView(state);
-    drawBoundaries(shapes, state.patterns, cells, fills, outlines, element);
+  return function showNotes(state, view) {
+    drawBoundaries(view.shapes, state.patterns, cells, fills, outlines, element);
+    connections.replaceChildren();
+    if (state.triads.display === 'Connected Shapes') {
+      for (const { notes } of view.triads) {
+        for (let i = 1; i < notes.length; i++) {
+          const ids = [notes[i - 1].id, notes[i].id];
+          if (ids.some(id => !cells.has(id) || view.excluded(id))) continue;
+          const [a, b] = ids.map(id => cells.get(id));
+          element(connections, 'line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y,
+            stroke: 'var(--triad)', 'stroke-width': 3 });
+        }
+      }
+    }
     markers.replaceChildren();
     for (const [id, { x, y, target, openLabel }] of cells) {
       const note = byId.get(id);
-      const tone = scale.describe(note);
-      const selected = state.custom.additions.has(id);
-      const opacity = noteOpacity(state, active, id, tone.member);
-      if (openLabel) openLabel.setAttribute('visibility', opacity ? 'hidden' : 'visible');
-      const automatic = (state.layers.scale || active.has(id)) && tone.member;
-      target.setAttribute('aria-pressed', selected);
-      target.setAttribute('aria-label', `String ${note.string}, fret ${note.fret}, ${tone.name}${tone.octave}, interval ${tone.degree}${automatic ? ', scale note' : ''}`);
+      const { tone, opacity, added, excluded, triad, scaleNote } = view.describe(note);
+      if (openLabel) openLabel.setAttribute('visibility', opacity || excluded ? 'hidden' : 'visible');
+      target.setAttribute('aria-disabled', !state.layers.custom);
+      target.setAttribute('aria-pressed', added || excluded);
+      const status = [scaleNote && 'scale note', triad && 'triad', added && 'added', excluded && 'excluded'];
+      target.setAttribute('aria-label', [`String ${note.string}, fret ${note.fret}, ${tone.name}${tone.octave}, interval ${tone.degree}`, ...status].filter(Boolean).join(', '));
       if (!opacity) continue;
       const marker = element(markers, 'g', { opacity });
-      element(marker, 'circle', { cx: x, cy: y, r: 17, fill: `var(--interval-${tone.offset})`,
-        stroke: selected ? '#fff' : '#160c02', 'stroke-width': selected ? 3 : 2 });
+      const custom = added && state.custom.colorMode === 'Custom';
+      const fill = custom ? state.custom.color : `var(--interval-${tone.offset})`;
+      element(marker, 'circle', { cx: x, cy: y, r: triad ? 15 : 17, fill, stroke: '#160c02', 'stroke-width': 2 });
+      if (triad) element(marker, 'circle', { cx: x, cy: y, r: 17, fill: 'none', stroke: 'var(--triad)', 'stroke-width': 3 });
+      if (added) element(marker, 'path', { d: `M${x} ${y - 26} l5 5 -5 5 -5 -5 Z`, fill: 'white', stroke: '#111' });
       const lines = labelsFor(tone, state.display.labels);
       lines.forEach((label, index) => {
         const compact = lines.length > 1 || label.length > 2;
         element(marker, 'text', { x, y: y + (lines.length === 2 ? index * 13 - 6.5 : 0),
-          class: compact ? 'label compact' : 'label' }, label);
+          class: 'label' + (compact ? ' compact' : '') + (custom && darkColor(fill) ? ' custom-dark' : '') }, label);
       });
     }
   };
+}
+
+function darkColor(hex) {
+  const [r, g, b] = hex.slice(1).match(/../g).map(pair => {
+    const channel = parseInt(pair, 16) / 255;
+    return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
+  });
+  return .2126 * r + .7152 * g + .0722 * b < .18;
 }
