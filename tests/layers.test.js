@@ -39,8 +39,19 @@ test('AT-16: 576 combinations, exact tones, practical span and lowest sounding p
   assert.deepEqual(triadShapes(initialState().triads)[0].notes.map(n => n.id), ['s1-f0', 's2-f1', 's3-f2']);
 });
 
+test('startup is empty and any position can immediately be added', () => {
+  const initial = initialState();
+  const board = compose(initial);
+  assert.equal(board.shapes.length, 0);
+  assert.ok(positions.every(note => board.describe(note).opacity === 0));
+  const edited = tap(initial, 's1-f5');
+  assert.ok(read(edited, 's1-f5').added);
+  assert.equal(read(edited, 's1-f8').opacity, 0);
+  assert.equal(read(act(edited, 'showScale', true), 's1-f8').opacity, 1);
+});
+
 test('AT-11/12/33/34: manual precedence, bypass, restoration and independent clears', () => {
-  let state = act(initialState(), 'triads', true);
+  let state = act(act(act(initialState(), 'showScale', true), 'showPatterns', true), 'triads', true);
   const automatic = 's3-f2', blank = 's1-f1';
   state = tap(tap(state, automatic), blank);
   assert.equal(read(state, automatic).opacity, 0);

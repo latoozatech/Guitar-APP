@@ -26,7 +26,9 @@ One marker per position. Fill and label follow selected interval reference (scal
 
 ## Defaults
 
-Dark; A; Auto; minor pentatonic; Traditional; all patterns; 24 frets; uniform; intervals; scale reference; boundaries both; unselected notes fade 15%; unselected boundaries hide (fade setting 10%); Scale/Patterns/Custom on, Triads/Chords off; panel collapsed; manual key changes keep position. Appearance autosaves. Exact palette is provisional; all 12 interval colors independent (enharmonic intervals share semitone color). Settings include fretboard, note/label, interval, pattern, triad/chord, custom and fade categories plus restore defaults.
+Start with an empty fretboard and the contextual panel collapsed. Custom is on for immediate manual editing. Scale, Patterns, Triads and Chords are off. Show the pattern toolbar when Patterns is enabled. Hide the legend while the board is empty and all automatic layers are off.
+
+Default to Dark, A, Auto, minor pentatonic, Traditional, all patterns selected, 24 frets, uniform spacing, interval labels and scale reference. Use both boundary styles, fade unselected notes to 15% and hide unselected boundaries (10% when faded). Manual key changes keep position. Appearance autosaves. Exact palette is provisional. All 12 interval colors are independent (enharmonic intervals share semitone color). Settings include fretboard, note/label, interval, pattern, triad/chord, custom and fade categories plus restore defaults.
 
 ## Responsive and accessibility
 

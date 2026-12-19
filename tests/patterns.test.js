@@ -10,7 +10,8 @@ import { drawBoundaries } from '../js/rendering/pattern-boundaries.js';
 function apply(state, ...actions) {
   return actions.reduce((current, [type, value]) => update(current, { type, value }), state);
 }
-const select = (...ids) => apply(initialState(), ['pattern', 'None'], ...ids.map(id => ['pattern', id]));
+const select = (...ids) => apply(initialState(), ['showScale', true], ['showPatterns', true],
+  ['pattern', 'None'], ...ids.map(id => ['pattern', id]));
 
 test('AT-04: all supported shapes cover exactly the scale and transpose through every root', () => {
   assert.equal(catalog.size, 10);

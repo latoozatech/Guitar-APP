@@ -105,7 +105,7 @@ test('AT-19/26: filters, multiple voicings, independent custom root, hide, remov
 });
 
 test('AT-20/29/33: overlapping triad, chord, exclusion and enharmonic reference', () => {
-  let state = act(act(initialState(), 'triads', true), 'chords', true);
+  let state = act(act(act(initialState(), 'showScale', true), 'triads', true), 'chords', true);
   state = pick(state, choices(state)[0]);
   const note = byId.get('s3-f2');
   const shared = compose(state).describe(note);

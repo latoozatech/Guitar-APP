@@ -44,7 +44,7 @@
         <button id="full">Full neck</button>
       </div>
     </div>
-    <div class="toolbar pattern-bar">
+    <div class="toolbar pattern-bar" id="patternBar" hidden>
       <div class="group">Patterns
         <div id="patterns" role="group" aria-label="Pattern selection"></div>
         <button id="all">All</button><button id="none">None</button>
@@ -54,8 +54,8 @@
       <label>Boundary style <select id="style"></select></label>
     </div>
     <div class="toolbar">
-      <label><input type="checkbox" id="showScale" checked> Show scale</label>
-      <label><input type="checkbox" id="showPatterns" checked> Patterns</label>
+      <label><input type="checkbox" id="showScale"> Show scale</label>
+      <label><input type="checkbox" id="showPatterns" aria-controls="patternBar"> Patterns</label>
       <label><input type="checkbox" id="triads"> Triads</label>
       <label><input type="checkbox" id="chords"> Chords</label>
       <label><input type="checkbox" id="custom" checked> Custom</label>

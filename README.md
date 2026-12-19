@@ -25,7 +25,7 @@ Edits survive spacing, range and window size changes within the session. Narrow 
 
 ## Scales and labels
 
-The app opens in A minor pentatonic with interval labels. Choose a key spelling and one of five scales. Auto follows the scale family, including minor harmony for minor blues. Major and Minor change the harmony and diatonic chord suggestions while keeping the practice scale fixed.
+The app opens on an empty fretboard. Tap any position to add a note, enable Show scale for A minor pentatonic, or enable Patterns to reveal the pattern controls and boundaries. Auto follows the scale family, including minor harmony for minor blues. Major and Minor change the harmony and diatonic chord suggestions while keeping the practice scale fixed.
 
 Choose Notes, Intervals, Both or Colors. The legend shows the practice scale relative to the selected interval reference. Changing the reference changes colors and labels while keeping the same positions visible.
 

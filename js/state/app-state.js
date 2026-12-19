@@ -11,7 +11,7 @@ export function initialState(preferences = defaults) {
     music: { root: 'A', scale: 'Minor pentatonic', tonality: 'Auto' },
     preferences,
     display: { labels: 'Intervals', reference: 'Scale', panel: null, fullscreen: false, highlight: null },
-    layers: { scale: true, patterns: true, triads: false, chords: false, custom: true },
+    layers: { scale: false, patterns: false, triads: false, chords: false, custom: true },
     chords: initialChords(),
     triads: initialTriads(),
     patterns: initialPatterns('Minor pentatonic'),

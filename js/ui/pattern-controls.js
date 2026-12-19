@@ -24,6 +24,7 @@ export function bindPatterns(dispatch) {
     }
     get('availability').textContent = reasons.join('. ');
     get('showPatterns').checked = layers.patterns;
+    get('patternBar').hidden = !layers.patterns;
     for (const [type, select] of Object.entries(controls)) select.value = patterns[type];
     if (container.dataset.system !== patterns.system) {
       container.dataset.system = patterns.system;

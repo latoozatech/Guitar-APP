@@ -66,7 +66,8 @@ test('AT-28: tonality follows family or overrides harmony alone', () => {
 });
 
 test('AT-15: label modes and music controls preserve selections', () => {
-  let state = update(initialState(), { type: 'toggle', value: 's1-f5' });
+  let state = update(initialState(), { type: 'showScale', value: true });
+  state = update(state, { type: 'toggle', value: 's1-f5' });
   const tone = deriveScale(state.music).describe(position(1, 5));
   for (const [value, expected] of Object.entries({ Notes: ['A'], Intervals: ['1'], Both: ['A', '1'], Colors: [] })) {
     state = update(state, { type: 'labels', value });
