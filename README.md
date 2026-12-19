@@ -1,6 +1,6 @@
 # Guitar App
 
-Planning baseline 1.0 \| v0.4 Manual overrides and triads
+Planning baseline 1.0 \| v0.5 Chords and voicings
 
 A tablet-first, offline guitar fretboard explorer for combining scales, patterns, triads, chords and manual notes. Guitar App is a working name.
 
@@ -25,7 +25,7 @@ Edits survive spacing, range and window size changes within the session. Narrow 
 
 ## Scales and labels
 
-The app opens in A minor pentatonic with interval labels. Choose a key spelling and one of five scales. Auto follows the scale family, including minor harmony for minor blues. Major and Minor override the harmony readout without changing the practice scale. Chord suggestions come in v0.5.
+The app opens in A minor pentatonic with interval labels. Choose a key spelling and one of five scales. Auto follows the scale family, including minor harmony for minor blues. Major and Minor change the harmony and diatonic chord suggestions while keeping the practice scale fixed.
 
 Choose Notes, Intervals, Both or Colors. The legend shows the practice scale relative to the selected interval reference. Changing the reference changes colors and labels while keeping the same positions visible.
 
@@ -52,6 +52,18 @@ The generator uses close voicings inside one octave, one of each tone and a maxi
 Tap a blank or faded position to add a note (white diamond). Tap a fully visible automatic note to exclude it across layers. Tap the same position to remove an addition or restore an exclusion. Turning Custom off bypasses edits and pauses editing. The Custom Notes panel lists edits and supports separate clearing, resetting and custom fill color.
 
 Keep Position is the default. Transpose moves both kinds of edits on the same string by the shortest key change, moving up for a tritone. Positions outside frets 0–24 move one octave back into range. Coincident edits merge, with exclusions taking precedence. A message reports merged edits. Changing the key back cannot separate merged edits.
+
+## Chords
+
+Open Chords and enable Show chords. Current key offers seven diatonic triads from major or natural minor harmony. Custom lets you choose an independent root and quality. Tap one or more diagrams to overlay their positions with dashed gold rings. To isolate chords, switch off the other layers. Triads and chords can share one marker with concentric rings.
+
+Diagrams run from low E on the left to high E on the right. × means muted and ○ means open. Numbers inside dots indicate suggested fingers. A horizontal band joins notes stopped by the same finger. The number beside a shifted diagram gives its first fret. The row below lists actual frets.
+
+Shape filters include open, barre, movable, partial and applicable CAGED families. Numbered regions filter by the lowest sounding fret position (including zero). Visible range requires every sounding string to fit. Scroll horizontally for more diagrams. Some combinations have no matching shape.
+
+Selections stay on their original frets across key, chord and filter changes. Remove an individual selection below the diagrams or use Clear voicings. With several chords selected, Chord root uses the chord currently being browsed. Manual exclusions still hide overlapping markers.
+
+The local library derives 708 voicings from standard-tuning templates across ten qualities and twelve roots. Suggested fingerings are mechanically checked for valid frets, finger numbers and barre consistency. Reach and comfort vary, particularly high on the neck.
 
 ## Change control
 

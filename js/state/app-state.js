@@ -1,4 +1,5 @@
 import { fretCount } from '../core/fretboard.js';
+import { initialChords, updateChords } from './chords.js';
 import { transpose } from '../core/transposition.js';
 import { initialTriads, updateTriads, updateCustom } from './layers.js';
 import { roots, scales } from '../core/scales.js';
@@ -8,7 +9,8 @@ export function initialState() {
   return {
     music: { root: 'A', scale: 'Minor pentatonic', tonality: 'Auto' },
     display: { labels: 'Intervals', reference: 'Scale', panel: null },
-    layers: { scale: true, patterns: true, triads: false, custom: true },
+    layers: { scale: true, patterns: true, triads: false, chords: false, custom: true },
+    chords: initialChords(),
     triads: initialTriads(),
     patterns: initialPatterns('Minor pentatonic'),
     instrument: { first: 0, last: fretCount, spacing: 'uniform' },
@@ -46,11 +48,14 @@ export function update(state, { type, value }) {
       if (typeof value !== 'boolean') return state;
       return { ...state, layers: { ...state.layers, scale: value } };
     case 'panel':
-      if (!['triads', 'custom'].includes(value)) return state;
+      if (!['triads', 'chords', 'custom'].includes(value)) return state;
       return { ...state, display: { ...state.display, panel: state.display.panel === value ? null : value } };
     case 'reference':
-      if (!['Scale', 'Triad'].includes(value)) return state;
+      if (!['Scale', 'Triad', 'Chord'].includes(value)) return state;
       return { ...state, display: { ...state.display, reference: value } };
+    case 'chord':
+      return { ...state, chords: updateChords(state, value?.field, value?.choice) };
+    case 'chords':
     case 'triads':
     case 'custom':
       if (typeof value !== 'boolean') return state;

@@ -47,8 +47,9 @@
       <label><input type="checkbox" id="showScale" checked> Show scale</label>
       <label><input type="checkbox" id="showPatterns" checked> Patterns</label>
       <label><input type="checkbox" id="triads"> Triads</label>
+      <label><input type="checkbox" id="chords"> Chords</label>
       <label><input type="checkbox" id="custom" checked> Custom</label>
-      <label>Interval reference <select id="reference"><option value="Scale">Scale root</option><option value="Triad">Triad root</option></select></label>
+      <label>Interval reference <select id="reference"><option value="Scale">Scale root</option><option value="Triad">Triad root</option><option value="Chord">Chord root</option></select></label>
       <label>Labels <select id="labels"><option>Notes</option><option>Intervals</option><option>Both</option><option>Colors</option></select></label>
       <div class="group">Spacing
         <div class="switch" role="group" aria-label="Fret spacing">
@@ -85,6 +86,7 @@
     <section class="selection" aria-label="Layer settings">
       <div class="summary">
         <button id="triadsTab" aria-controls="triadsPanel" aria-expanded="false">Triads</button>
+        <button id="chordsTab" aria-controls="chordsPanel" aria-expanded="false">Chords</button>
         <button id="customTab" aria-controls="customPanel" aria-expanded="false">Custom Notes</button>
         <output id="count"></output>
       </div>
@@ -98,6 +100,27 @@
         </div>
         <div class="options" role="group" aria-label="Inversions" id="selectedInversions">Inversions</div>
         <div class="options" role="group" aria-label="String groups" id="stringGroups">String groups</div>
+      </div>
+      <div id="chordsPanel" class="panel" hidden>
+        <div class="options">
+          <label><input id="chordVisible" type="checkbox"> Show chords</label>
+          <label>Source <select id="source"><option value="Key">Current key</option><option>Custom</option></select></label>
+          <div id="suggestions" role="group" aria-label="Diatonic chords"></div>
+          <div id="customChord" hidden>
+            <label>Root <select id="chordRoot"></select></label>
+            <label>Quality <select id="chordQuality"></select></label>
+          </div>
+        </div>
+        <div class="options">
+          <strong id="chordName"></strong>
+          <label>Shape <select id="shapeFilter"></select></label>
+          <label>Region <select id="region"></select></label>
+          <label><input id="fingers" type="checkbox"> Fingering</label>
+          <button id="clearChords">Clear voicings</button>
+          <span id="overlayStatus" role="status"></span>
+        </div>
+        <div id="voicings" role="group" aria-label="Chord diagrams"></div>
+        <div id="selectedChords" aria-label="Selected voicings"></div>
       </div>
       <div id="customPanel" class="panel" hidden>
         <div class="options">

@@ -4,6 +4,7 @@ import { renderBoard } from './rendering/svg-renderer.js';
 import { roots, scales } from './core/scales.js';
 import { compose } from './rendering/layer-compositor.js';
 import { bindLayers } from './ui/layer-controls.js';
+import { bindChords } from './ui/chord-panel.js';
 import { bindPatterns } from './ui/pattern-controls.js';
 
 const get = id => document.getElementById(id);
@@ -14,6 +15,7 @@ let activeId = position(1, 0).id;
 let showNotes;
 let view = compose(state);
 const syncLayers = bindLayers(dispatch);
+const syncChords = bindChords(dispatch);
 const syncPatterns = bindPatterns(dispatch);
 
 function redraw() {
@@ -45,6 +47,7 @@ function dispatch(type, value) {
     return;
   }
   syncControls();
+  syncChords(state);
   redraw();
   if (type !== 'spacing') get('viewport').scrollLeft = 0;
   else if (state.custom.additions.has(activeId)) {
@@ -54,6 +57,7 @@ function dispatch(type, value) {
 
 function syncMusic() {
   syncLayers(state);
+  syncChords(state);
   syncPatterns(state);
   for (const [key, value] of Object.entries(state.music)) get(key).value = value;
   get('labels').value = state.display.labels;

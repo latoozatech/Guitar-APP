@@ -5,14 +5,15 @@ const get = id => document.getElementById(id);
 export function bindLayers(dispatch) {
   for (const name of roots.keys()) get('triadRoot').add(new Option(name, name));
   for (const name of qualities.keys()) get('quality').add(new Option(name, name));
-  for (const id of ['triads', 'custom']) {
+  const visibility = { triads: 'triadVisible', custom: 'customVisible', chords: 'chordVisible' };
+  for (const id of Object.keys(visibility)) {
     get(id + 'Tab').onclick = () => {
       dispatch('panel', id);
       const panel = get(id + 'Panel');
-      if (!panel.hidden) [...panel.querySelectorAll('.options')].at(-1).scrollIntoView({ block: 'nearest' });
+      if (!panel.hidden) (panel.querySelector('#voicings') ?? [...panel.querySelectorAll('.options')].at(-1)).scrollIntoView({ block: 'nearest' });
     };
     get(id).onchange = event => dispatch(id, event.target.checked);
-    get(id === 'triads' ? 'triadVisible' : 'customVisible').onchange = get(id).onchange;
+    get(visibility[id]).onchange = get(id).onchange;
   }
   for (const id of ['clear', 'restore', 'reset']) get(id).onclick = () => dispatch(id);
   for (const id of ['mode', 'colorMode', 'color', 'reference']) {
@@ -33,13 +34,12 @@ export function bindLayers(dispatch) {
     }
   }
   return ({ layers, triads, custom, display }) => {
-    for (const id of ['triads', 'custom']) {
+    for (const id of Object.keys(visibility)) {
+      get(visibility[id]).checked = layers[id];
       get(id).checked = layers[id];
       get(id + 'Tab').setAttribute('aria-expanded', display.panel === id);
       get(id + 'Panel').hidden = display.panel !== id;
     }
-    get('triadVisible').checked = layers.triads;
-    get('customVisible').checked = layers.custom;
     get('linked').checked = triads.linked;
     get('triadRoot').disabled = triads.linked;
     for (const [id, field] of Object.entries(fields)) get(id).value = triads[field];
@@ -57,7 +57,7 @@ export function bindLayers(dispatch) {
     get('count').value = `${custom.additions.size} added · ${custom.exclusions.size} excluded`;
     get('merge').textContent = custom.merged
       ? `Transposition merged ${custom.merged} overlapping edits. Exclusions take priority.` : '';
-    get('symbols').textContent = [layers.triads && '○ Triad', layers.custom && '◆ Added note'].filter(Boolean).join('   ·   ');
+    get('symbols').textContent = [layers.triads && '○ Triad', layers.chords && '◌ Chord', layers.custom && '◆ Added note'].filter(Boolean).join('   ·   ');
     get('help').textContent = layers.custom
       ? 'Tap a blank or faded position to add, a visible note to exclude, or tap again to undo. Arrow keys move, Enter or Space edits.'
       : 'Custom is off. Enable it to show and edit manual changes.';

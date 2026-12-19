@@ -100,18 +100,23 @@ export function renderBoard(svg, instrument, activeId) {
     markers.replaceChildren();
     for (const [id, { x, y, target, openLabel }] of cells) {
       const note = byId.get(id);
-      const { tone, opacity, added, excluded, triad, scaleNote } = view.describe(note);
+      const { tone, opacity, added, excluded, triad, chord, scaleNote } = view.describe(note);
       if (openLabel) openLabel.setAttribute('visibility', opacity || excluded ? 'hidden' : 'visible');
       target.setAttribute('aria-disabled', !state.layers.custom);
       target.setAttribute('aria-pressed', added || excluded);
-      const status = [scaleNote && 'scale note', triad && 'triad', added && 'added', excluded && 'excluded'];
+      const status = [scaleNote && 'scale note', triad && 'triad', chord && 'chord', added && 'added', excluded && 'excluded'];
       target.setAttribute('aria-label', [`String ${note.string}, fret ${note.fret}, ${tone.name}${tone.octave}, interval ${tone.degree}`, ...status].filter(Boolean).join(', '));
       if (!opacity) continue;
       const marker = element(markers, 'g', { opacity });
       const custom = added && state.custom.colorMode === 'Custom';
       const fill = custom ? state.custom.color : `var(--interval-${tone.offset})`;
-      element(marker, 'circle', { cx: x, cy: y, r: triad ? 15 : 17, fill, stroke: '#160c02', 'stroke-width': 2 });
-      if (triad) element(marker, 'circle', { cx: x, cy: y, r: 17, fill: 'none', stroke: 'var(--triad)', 'stroke-width': 3 });
+      element(marker, 'circle', { cx: x, cy: y, r: triad || chord ? 15 : 17, fill, stroke: '#160c02', 'stroke-width': 2 });
+      if (triad) element(marker, 'circle', { cx: x, cy: y, r: chord ? 15 : 17, fill: 'none', stroke: 'var(--triad)', 'stroke-width': chord ? 2 : 3 });
+      if (chord) {
+        const ring = { cx: x, cy: y, r: 18, fill: 'none' };
+        element(marker, 'circle', { ...ring, stroke: '#160c02', 'stroke-width': 3.5 });
+        element(marker, 'circle', { ...ring, stroke: 'var(--chord)', 'stroke-width': 2.5, 'stroke-dasharray': '5 3' });
+      }
       if (added) element(marker, 'path', { d: `M${x} ${y - 26} l5 5 -5 5 -5 -5 Z`, fill: 'white', stroke: '#111' });
       const lines = labelsFor(tone, state.display.labels);
       lines.forEach((label, index) => {
