@@ -1,6 +1,6 @@
 # Guitar App
 
-Planning baseline 1.0 \| Development not started
+Planning baseline 1.0 \| v0.1 Foundation
 
 A tablet-first, offline guitar fretboard explorer for combining scales, patterns, triads, chords and manual notes. Guitar App is a working name.
 
@@ -13,9 +13,17 @@ A tablet-first, offline guitar fretboard explorer for combining scales, patterns
 - [Test plan](docs/TEST-PLAN.md)
 - [Approved visual mockup](assets/references/approved-mockup.png)
 
-## Development setup (planned)
+## Run locally
 
-Extract this archive into a new folder, open it in VS Code, and initialize Git with `git init`. Keep the original v0.0.08 archive unchanged. Once v0.1 contains an index.html, serve the folder with a local HTTP server (for example `python -m http.server 8000`) and open localhost:8000. Node.js will be used for automated tests; configure ES modules in package.json before running `node --test`. Production PWA hosting requires HTTPS. No application code, repository initialization or tests are included in this planning package.
+From the project root, run `node server.js` and open [the local app](http://127.0.0.1:8000/). Stop the server with Ctrl+C. Run `node --test` for the automated checks. Tested with Node.js 24. No dependency installation or build step is required.
+
+## Foundation controls
+
+Tap or click a position to toggle it. Tab into the board, move with the arrow keys, jump to either end of the visible range with Home or End, and toggle with Enter or Space. Fret 0 represents open strings.
+
+Selections survive spacing, range and window size changes within the session. Narrow the fret range or scroll horizontally when the full neck exceeds the available width. Clear selection also clears positions outside the visible range. Reloading resets the session.
+
+This milestone uses sharp names for accidentals. Key-aware spelling and musical layers follow in later milestones. Offline installation is planned for v0.6.
 
 ## Change control
 

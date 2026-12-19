@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guitar App · Fretboard</title>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header>
+    <svg width="38" height="42" viewBox="0 0 40 44" aria-hidden="true">
+      <path fill="currentColor" d="M20 42C14 42 1 21 1 12C1-2 39-2 39 12C39 21 26 42 20 42"/>
+      <path stroke="#16191d" stroke-width="3" d="M14 12v9m6-13v19m6-15v9"/>
+    </svg>
+    <h1>Guitar App</h1><span class="section">Fretboard</span>
+    <span class="tuning">Standard tuning</span>
+  </header>
+  <main>
+    <div class="toolbar">
+      <div class="group">Frets
+        <select id="first" aria-label="First fret"></select>–<select id="last" aria-label="Last fret"></select>
+        <button id="full">Full neck</button>
+      </div>
+      <div class="group">Spacing
+        <div class="switch" role="group" aria-label="Fret spacing">
+          <button id="uniform" aria-pressed="true">Uniform</button>
+          <button id="realistic" aria-pressed="false">Realistic</button>
+        </div>
+      </div>
+    </div>
+    <section aria-label="Interactive fretboard">
+      <div id="viewport">
+        <svg id="neck" role="group" aria-label="Guitar positions" aria-describedby="help">
+          <defs>
+            <linearGradient id="wood" x2="0" y2="1">
+              <stop stop-color="var(--wood-edge)"/><stop offset=".42" stop-color="var(--wood-center)"/>
+              <stop offset="1" stop-color="var(--wood-edge)"/>
+            </linearGradient>
+            <linearGradient id="steel">
+              <stop stop-color="#706354"/><stop offset=".43" stop-color="#efe4d3"/><stop offset="1" stop-color="#726c64"/>
+            </linearGradient>
+            <pattern id="grain" width="610" height="48" patternUnits="userSpaceOnUse">
+              <path fill="none" stroke="#ebbb80" opacity=".065" d="M0 4Q85 4 205 9T610 4M0 7Q85 7 205 11T610 7M0 22C300 32 410 12 610 22M0 41Q330 26 610 41"/>
+              <path fill="none" stroke="#000" opacity=".16" d="M0 16Q185 24 610 16M0 31Q250 39 610 31M0 45Q210 37 610 45"/>
+            </pattern>
+          </defs>
+          <g id="drawing" aria-hidden="true"></g>
+          <g id="targets"></g>
+        </svg>
+      </div>
+      <p id="help">Tap a position to select or remove a note. Use arrow keys to move and Enter or Space to select.</p>
+    </section>
+    <section class="selection" aria-labelledby="selection-title">
+      <div class="summary">
+        <h2 id="selection-title">Selected notes</h2><output id="count" aria-label="Selected positions">0</output>
+        <button id="clear" disabled>Clear selection</button>
+      </div>
+      <div id="notes"></div>
+    </section>
+  </main>
+</body>
+</html>
