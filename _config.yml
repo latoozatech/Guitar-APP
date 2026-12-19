@@ -1,0 +1,9 @@
+# GitHub Pages branch publishing from the repository root.
+exclude:
+  - AGENTS.md
+  - README.md
+  - docs
+  - tests
+  - assets/references
+  - package.json
+  - server.js

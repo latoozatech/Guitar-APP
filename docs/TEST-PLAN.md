@@ -1,6 +1,6 @@
 # Test plan — v1.0
 
-Status: planned, not executed. Use Node built-in test runner for pure modules; manual browser/device tests for visual and PWA behavior. Record actual browser, OS, viewport, result and evidence. All MVP tests must pass before release.
+Status: beta validation in progress. Use the Node built-in test runner, browser integration checks and manual device tests. Record actual browser, OS, viewport, result and evidence. All MVP tests must pass before release.
 
 | ID    | Scenario                    | Expected result                                                      |
 |-------|-----------------------------|----------------------------------------------------------------------|
@@ -45,6 +45,19 @@ Status: planned, not executed. Use Node built-in test runner for pure modules; m
 | AT-39 | Layer edge cases            | Scale-only, patterns-only, both, neither, no selected patterns       |
 | AT-40 | All occurrences             | Selected pitch class highlights every matching position              |
 
+## v0.6 deployment acceptance — AT-24 and AT-38
+
+Run `node --test tests/deployment.test.js tests/offline.test.js` followed by `node --test`. Use `node server.js` for the browser checks. The HTTPS worker test simulates the project URL without contacting GitHub.
+
+| Check | Acceptance criterion | Evidence |
+|---|---|---|
+| Local server and Pages mount | Both `/` and `/Guitar-APP/` serve the entry point, linked assets and transitive ES module imports with compatible media types. The project directory redirects to its slash form. | Passed in Node with the real local server. |
+| Manifest and icons | Standalone display, app ID, scope and start URL resolve to the mount. Both PNG icons have their declared 192 and 512 pixel dimensions. | Passed at both simulated scopes. |
+| Offline and updates | Every shell resource including query-string variants is available offline. Unrelated scopes are untouched. Incomplete installs never replace the working cache. | Passed in the worker tests. |
+| Browser preview | Open `http://127.0.0.1:8000/Guitar-APP/`, wait for Offline ready, stop the server, verify refusal and reload normally. | Edge on Windows offered installation and loaded the fretboard offline with the server stopped. Server restarted. |
+| Hosted HTTPS | Open `https://latoozatech.github.io/Guitar-APP/`. Confirm HTTPS, no mixed content, missing assets or module errors, and worker URL and scope ending in `/Guitar-APP/service-worker.js` and `/Guitar-APP/`. Check excluded files are absent. | Pending publication. |
+| Installed app | Install from the hosted URL, inspect the icon, launch standalone offline and exercise layers. After updating, close old tabs, reopen and verify the new cache and saved colors. | Pending publication and device validation. |
+
 ## Musical test matrix
 
 Test all 60 scale/root combinations; enharmonic examples A major C#, Bb major D, C minor Eb, F# major E#. Verify pattern library membership, repeated instances, overlap, numbering and compatibility for every supported scale/system/root. Validate triad qualities × 12 roots × 3 inversions × 4 string groups, including open positions and practical spans. Validate every chord library record for required tones, muted/open strings, fret bounds, fingering feasibility and diagram parity; validate transposed movable shapes. Diatonic harmony: major I ii iii IV V vi vii°; natural minor i ii° III iv v VI VII. Test Auto and explicit tonality.
@@ -55,4 +68,25 @@ Compare against approved mockup for hierarchy, not note positions. Test tablet l
 
 ## Release record template
 
-Test ID \| build/tag \| device/browser \| expected \| actual \| pass/fail \| evidence \| defect ID. No tests have been run for this planning package.
+Test ID \| build/tag \| device/browser \| expected \| actual \| pass/fail \| evidence \| defect ID.
+
+## Beta record — 2026-12-19
+
+Local v0.9 candidate based on v0.6.0 (`617726a`). Windows build 26300, Microsoft Edge 159.0.4402.55. Run `node --test` from the project root. Start `node server.js` and open [the browser checks](http://127.0.0.1:8000/tests/beta.html). The checks use a fresh practice session in a same-origin frame for each size. They do not change saved appearance.
+
+| Coverage | Expected result | Observed result |
+|---|---|---|
+| Node regression and musical review | All suites pass | 34 passed, 0 failed. Includes empty startup, 60 scale/key pairs plus aliases, 170 pattern combinations, 576 triad cases and 708 voicing records. |
+| Startup | No note markers, pattern toolbar or legend until enabled | Passed at all six sizes. Scale and Patterns controls restored the layers. |
+| AT-02, 09, 15, 20, 26, 33, 37 | Preserve selections, show one marker per position and respect exclusions | Passed at all six sizes, including dense 3NPS with both labels, triads, a chord and manual edits. |
+| AT-25, 37 | All cell centers target the correct string and fret without page overflow | 1,800 center checks passed across both spacings and six sizes. Physical touch remains pending. |
+| AT-30 | Direct focus, Enter, arrow keys, End and Space address the intended cell | BETA-01 reproduced at all six sizes. Fixed stale focus tracking in js/app.js. All six passed the rerun using synthetic key events. |
+| AT-23, 24, 36, 38 | Appearance survives reload, offline shell loads and fullscreen controls work | Earlier v0.6 Edge check passed with server stopped. Beta cache inventory, offline fallback and failed installation passed in Node. Installed update on hardware remains pending. |
+
+Edge frame sizes in CSS pixels were 1366×768, 1024×768, 768×1024, 844×390, 390×844 and 320×640. Each completed the full browser suite. These runs check geometry and interactions. They do not establish physical playability or visual comfort.
+
+### Remaining release checks
+
+- Test a physical tablet in both orientations, including touch at the nut and fret 24, scrolling, dense overlaps, both themes and fullscreen.
+- Install the PWA from a supported secure origin, launch offline, then check a version update with saved colors. Close older app tabs to allow a waiting service worker to activate.
+- Check screen-reader announcements and physical keyboard navigation on target hardware. Review representative transposed chord and triad fingerings on an instrument.

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guitar App beta checks</title>
+<style>
+  body { font: 16px/1.5 system-ui; color: #e5edf5; background: #101519 }
+  body { max-width: 42rem; margin: 4vh auto; padding: 1rem }
+  a { display: inline-block; padding: .7rem 1rem; background: #ff971e; color: #101519; border-radius: .5rem; font-weight: 700 }
+  iframe { position: fixed; inset: 0 auto auto 0; border: 0; opacity: 0; pointer-events: none }
+  pre { white-space: pre-wrap }
+</style>
+<a href="../">Open Guitar App</a>
+<h1>Browser test results</h1>
+<pre id="results" role="status">Running…</pre>
+<iframe title="Isolated practice session" tabindex="-1"></iframe>
+<script type="module">
+const frame = document.querySelector('iframe');
+const results = document.querySelector('#results');
+const lines = [];
+const report = text => { lines.push(text); results.textContent = lines.join('\n'); };
+const check = (value, description) => { if (!value) throw Error(description); };
+const paint = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+async function run(width, height) {
+  frame.width = width;
+  frame.height = height;
+  await new Promise(resolve => { frame.onload = resolve; frame.src = '../?' + width; });
+  await paint();
+  const doc = frame.contentDocument;
+  const win = frame.contentWindow;
+  const get = id => doc.getElementById(id);
+  const cell = id => doc.querySelector('[data-id="' + id + '"]');
+  const key = code => doc.activeElement.dispatchEvent(new win.KeyboardEvent('keydown', {
+    key: code, bubbles: true, cancelable: true
+  }));
+  const change = (id, value) => {
+    get(id).value = value;
+    get(id).dispatchEvent(new win.Event('change', { bubbles: true }));
+  };
+  function fits(label) {
+    const page = doc.documentElement;
+    check(page.scrollWidth <= page.clientWidth + 1, label + ' overflows by ' + (page.scrollWidth - page.clientWidth));
+  }
+  fits('Workspace');
+  check(!doc.querySelector('#drawing g[opacity]'), 'Unexpected startup markers');
+  check(!get('patternBar').offsetHeight && !get('degrees').offsetHeight, 'Startup overlays visible');
+  get('showScale').click();
+  get('showPatterns').click();
+  check(get('patternBar').offsetHeight && get('degrees').offsetHeight, 'Missing enabled layer controls');
+  check(doc.querySelectorAll('#targets .hit').length === 150, 'Missing hit areas');
+  for (const mode of ['uniform', 'realistic']) {
+    get(mode).click();
+    await paint();
+    for (const target of doc.querySelectorAll('#targets .hit')) {
+      target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      const rect = target.getBoundingClientRect();
+      check(rect.width >= 37.9 && rect.height >= 44, 'Small target ' + target.dataset.id);
+      check(doc.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2) === target,
+        'Obstructed ' + mode + ' ' + target.dataset.id);
+    }
+    fits(mode);
+  }
+  get('triads').click();
+  get('triadsTab').click();
+  change('triadDisplay', 'Connected Shapes');
+  fits('Triads');
+  get('chordsTab').click();
+  get('chords').click();
+  get('voicings').firstElementChild.click();
+  fits('Chords');
+  const shared = cell('s3-f2');
+  const label = shared.getAttribute('aria-label');
+  check(['triad','scale note','chord'].every(word => label.includes(word)), 'Layer membership');
+  const markers = () => [...doc.querySelectorAll('#drawing g[opacity]')];
+  const total = markers().length;
+  const links = () => doc.querySelectorAll('#drawing line[stroke="var(--triad)"]').length;
+  const connected = links();
+  check(connected > 0, 'Missing connections');
+  shared.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+  check(markers().length === total - 1 && links() === connected - 1, 'Exclusion across layers');
+  get('custom').click();
+  check(markers().length === total && links() === connected, 'Bypass');
+  get('custom').click();
+  get('customTab').click();
+  fits('Custom notes');
+  get('restore').click();
+  change('scale', 'Major');
+  change('system', '3NPS');
+  change('labels', 'Both');
+  get('triadsTab').click();
+  for (const id of ['selectedInversions', 'stringGroups']) {
+    [...get(id).children].find(button => button.textContent === 'All').click();
+  }
+  check(get('patterns').children.length === 7, '3NPS controls');
+  fits('Dense 3NPS');
+  const markerCenters = markers().map(group => {
+    const firstLabel = group.querySelector('text');
+    check(group.querySelectorAll('text').length === 2, 'Combined labels');
+    return firstLabel.getAttribute('x') + '/' + firstLabel.getAttribute('y');
+  });
+  check(markerCenters.length > 80 && new Set(markerCenters).size === markerCenters.length, 'Duplicate or missing markers');
+  change('scale', 'Minor pentatonic');
+  get('triads').click();
+  get('none').click();
+  change('notePolicy', 'Hide');
+  change('zoom', '200');
+  fits('Zoom');
+  const blank = cell('s2-f6');
+  blank.focus();
+  key('Enter');
+  check(blank.getAttribute('aria-pressed') === 'true', 'Enter missed directly focused cell');
+  key('ArrowRight');
+  check(doc.activeElement === cell('s2-f7'), 'Arrow navigation');
+  key('End');
+  check(doc.activeElement === cell('s2-f24'), 'End navigation');
+  key(' ');
+  check(cell('s2-f24').getAttribute('aria-pressed') === 'true', 'Space missed final fret');
+  get('uniform').click();
+  change('first', '12');
+  check(cell('s2-f24').getAttribute('aria-pressed') === 'true', 'Lost selection after spacing and range change');
+  get('full').click();
+  check(cell('s2-f6').getAttribute('aria-pressed') === 'true', 'Lost selection outside range');
+  get('settings').click();
+  check(get('appearance').open, 'Settings dialog');
+  for (const section of doc.querySelectorAll('#fields details')) section.open = true;
+  check(get('appearance').scrollWidth <= get('appearance').clientWidth + 1, 'Settings overflow');
+  get('closeSettings').click();
+  check(doc.querySelectorAll('#targets [tabindex="0"]').length === 1, 'Roving tab stop');
+}
+
+let failures = 0;
+for (const [w,h] of [[1366,768],[1024,768],[768,1024],[844,390],[390,844],[320,640]]) {
+  try { await run(w,h); report('PASS ' + w + ' × ' + h); }
+  catch (error) { failures++; report('FAIL ' + w + ' × ' + h + ' ' + error.message); }
+}
+frame.remove();
+report('Finished with ' + failures + ' failures');
+window.scrollTo(0, 0);
+</script>
+</html>

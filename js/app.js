@@ -126,27 +126,30 @@ get('full').onclick = () => {
   dispatch('last', fretCount);
 };
 
-function focusCell(target) {
+// Keyboard, pointer and assistive technology can each move focus independently.
+targets.addEventListener('focusin', ({ target }) => {
+  if (!target.dataset.id) return;
   targets.querySelector('[tabindex="0"]').setAttribute('tabindex', -1);
   activeId = target.dataset.id;
   target.setAttribute('tabindex', 0);
-  target.focus({ preventScroll: true });
-}
+});
 
 targets.onclick = event => {
   if (!event.target.dataset.id) return;
-  focusCell(event.target);
-  dispatch('toggle', activeId);
+  event.target.focus({ preventScroll: true });
+  dispatch('toggle', event.target.dataset.id);
 };
 
 targets.onkeydown = event => {
+  const id = event.target.dataset.id;
+  if (!byId.has(id)) return;
   if (event.key === 'Enter' || event.key === ' ') {
     event.preventDefault();
-    if (!event.repeat) dispatch('toggle', activeId);
+    if (!event.repeat) dispatch('toggle', id);
     return;
   }
   const { first, last } = state.instrument;
-  let { string, fret } = byId.get(activeId);
+  let { string, fret } = byId.get(id);
   switch (event.key) {
     case 'ArrowLeft': fret--; break;
     case 'ArrowRight': fret++; break;
@@ -159,7 +162,7 @@ targets.onkeydown = event => {
   event.preventDefault();
   if (!tuning[string] || fret < first || fret > last) return;
   const target = targets.querySelector(`[data-id="${position(string, fret).id}"]`);
-  focusCell(target);
+  target.focus({ preventScroll: true });
   target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 };
 

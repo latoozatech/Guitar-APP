@@ -1,6 +1,7 @@
 {
   "name": "Guitar App · Fretboard",
   "short_name": "Guitar App",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

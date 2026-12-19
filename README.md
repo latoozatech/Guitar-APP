@@ -1,6 +1,6 @@
 # Guitar App
 
-Planning baseline 1.0 \| v0.6 Appearance, fullscreen and offline access
+Planning baseline 1.0 \| v0.9 Beta validation
 
 A tablet-first, offline guitar fretboard explorer for combining scales, patterns, triads, chords and manual notes. Guitar App is a working name.
 
@@ -16,6 +16,8 @@ A tablet-first, offline guitar fretboard explorer for combining scales, patterns
 ## Run locally
 
 From the project root, run `node server.js` and open [the local app](http://127.0.0.1:8000/). Stop the server with Ctrl+C. Run `node --test` for the automated checks. Tested with Node.js 24. No dependency installation or build step is required.
+
+For beta validation, open [the local browser checks](http://127.0.0.1:8000/tests/beta.html) while the server is running. The [test plan](docs/TEST-PLAN.md) records viewport coverage and outstanding device checks.
 
 ## Foundation controls
 
@@ -76,6 +78,15 @@ Highlight marks all occurrences of a pitch class with a triangle, including posi
 Open the app on localhost or HTTPS and wait for **Offline ready** before disconnecting. Use the same browser profile and URL for offline access. Use the browser's install option where supported. Clearing site data removes the offline cache and appearance preferences. Installation and physical device behavior vary by browser.
 
 The service worker tries the network first and falls back to its installed files. When publishing changed application files, increment the cache revision in `service-worker.js` and keep the file list current. Close all existing app tabs to let a waiting update activate, then reopen. Run `node --test` to check shell coverage and preference handling.
+
+## GitHub Pages deployment
+
+The expected project URL is `https://latoozatech.github.io/Guitar-APP/`. Preserve capitalization and the trailing slash. The app uses relative browser assets and ES modules. The manifest identity, launch URL and worker scope resolve inside the project directory. No build step or Node process is needed on GitHub Pages.
+
+1. Run `node --test` and `node server.js`. Check both [local root](http://127.0.0.1:8000/) and [Pages preview](http://127.0.0.1:8000/Guitar-APP/).
+2. Before publishing, confirm the repository plan supports Pages for private repositories and review site visibility. A private repository can produce a publicly accessible site. See [GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+3. After release approval, use Settings → Pages → Deploy from a branch, select `master` and `/ (root)`, and save. The root `_config.yml` excludes local tooling, tests, planning documents and reference artwork from branch publishing. Future pushes to that branch can update the website.
+4. Enable [Enforce HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https) and complete the hosted checks in [the test plan](docs/TEST-PLAN.md). The hosted origin needs its own initial online visit and has separate browser storage from localhost.
 
 ## Change control
 

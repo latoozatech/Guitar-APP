@@ -5,14 +5,28 @@ function report(ready) {
 }
 
 async function register() {
-  if (!('serviceWorker' in navigator)) return report(false);
+  if (!window.isSecureContext || !('serviceWorker' in navigator)) return report(false);
   status.textContent = 'Checking offline access…';
-  const registration = await navigator.serviceWorker.register('./service-worker.js');
-  const worker = registration.installing;
-  worker?.addEventListener('statechange', () => {
-    if (worker.state === 'redundant' && !registration.active) report(false);
+  const scope = new URL('../', import.meta.url);
+  const registration = await navigator.serviceWorker.register(new URL('service-worker.js', scope), {
+    scope: scope.href, updateViaCache: 'none'
   });
-  const { active } = await navigator.serviceWorker.ready;
+  // A broader registration on the same origin may already be ready.
+  // Only the worker belonging to this app can confirm its shell is complete.
+  const active = registration.active ?? registration.waiting ?? registration.installing;
+  if (!active || registration.scope !== scope.href) return report(false);
+  if (active.state !== 'activated') {
+    await new Promise((resolve, reject) => {
+      function check() {
+        if (active.state !== 'activated' && active.state !== 'redundant') return;
+        active.removeEventListener('statechange', check);
+        if (active.state === 'activated') resolve();
+        else reject(new Error('Worker installation failed'));
+      }
+      active.addEventListener('statechange', check);
+      check();
+    });
+  }
   const channel = new MessageChannel();
   const timeout = setTimeout(() => report(false), 8000);
   channel.port1.onmessage = event => {
