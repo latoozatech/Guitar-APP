@@ -28,13 +28,24 @@
         <span id="harmony" role="status"></span>
       </div>
       <label>Scale <select id="scale"></select></label>
+      <label>System <select id="system" aria-describedby="availability"></select></label>
       <div class="group">Frets
         <select id="first" aria-label="First fret"></select>–<select id="last" aria-label="Last fret"></select>
         <button id="full">Full neck</button>
       </div>
     </div>
+    <div class="toolbar pattern-bar">
+      <div class="group">Patterns
+        <div id="patterns" role="group" aria-label="Pattern selection"></div>
+        <button id="all">All</button><button id="none">None</button>
+      </div>
+      <label>Unselected notes <select id="notePolicy"></select></label>
+      <label>Unselected boundaries <select id="boundaries"></select></label>
+      <label>Boundary style <select id="style"></select></label>
+    </div>
     <div class="toolbar">
       <label><input type="checkbox" id="showScale" checked> Show scale</label>
+      <label><input type="checkbox" id="showPatterns" checked> Patterns</label>
       <label>Labels <select id="labels"><option>Notes</option><option>Intervals</option><option>Both</option><option>Colors</option></select></label>
       <div class="group">Spacing
         <div class="switch" role="group" aria-label="Fret spacing">
@@ -64,6 +75,7 @@
         </svg>
       </div>
       <div class="legend"><div id="degrees"></div></div>
+      <span id="availability" class="sr-only"></span>
       <p id="help">Tap to toggle a selection (white ring). Use arrow keys to move and Enter or Space to select.</p>
     </section>
     <section class="selection" aria-labelledby="selection-title">

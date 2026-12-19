@@ -2,6 +2,7 @@ import { byId, fretCount, position, tuning } from './core/fretboard.js';
 import { initialState, update } from './state/app-state.js';
 import { renderBoard } from './rendering/svg-renderer.js';
 import { deriveScale, roots, scales } from './core/scales.js';
+import { bindPatterns } from './ui/pattern-controls.js';
 
 const get = id => document.getElementById(id);
 const svg = get('neck');
@@ -10,6 +11,7 @@ let state = initialState();
 let activeId = position(1, 0).id;
 let showNotes;
 let scale = deriveScale(state.music);
+const syncPatterns = bindPatterns(dispatch);
 
 function redraw() {
   const { first, last } = state.instrument;
@@ -50,6 +52,7 @@ function dispatch(type, value) {
 }
 
 function syncMusic() {
+  syncPatterns(state);
   for (const [key, value] of Object.entries(state.music)) get(key).value = value;
   get('labels').value = state.display.labels;
   get('showScale').checked = state.layers.scale;

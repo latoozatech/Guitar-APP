@@ -1,6 +1,8 @@
 import { byId, positions, tuning } from '../core/fretboard.js';
 import { layout, rowHeight } from './geometry.js';
 import { labelsFor } from '../core/scales.js';
+import { patternView, noteOpacity } from '../core/patterns.js';
+import { drawBoundaries } from './pattern-boundaries.js';
 
 const inlays = new Set([3, 5, 7, 9, 12, 15, 17, 19, 21, 24]);
 const strings = Object.keys(tuning).map(Number);
@@ -20,6 +22,7 @@ function drawNeck(group, columns, width) {
   for (const fill of ['url(#wood)', 'url(#grain)']) {
     element(group, 'rect', { x: start, width: width - start, height, fill });
   }
+  const fills = element(group, 'g', {});
   for (const { fret, center, x, width: size } of columns) {
     const marked = inlays.has(fret);
     if (marked) {
@@ -48,9 +51,10 @@ function drawNeck(group, columns, width) {
     if (start) {
       element(group, 'rect', { x: 4, y: y - 15, width: start - 14, height: 30,
         rx: 15, fill: '#20252a', stroke: '#677480' });
-      element(group, 'text', { x: start / 2 - 3, y }, byId.get(`s${string}-f0`).name);
+      element(group, 'text', { x: start / 2 - 3, y, 'data-open': string }, byId.get(`s${string}-f0`).name);
     }
   }
+  return fills;
 }
 
 export function renderBoard(svg, instrument, activeId) {
@@ -61,7 +65,8 @@ export function renderBoard(svg, instrument, activeId) {
   const targets = svg.querySelector('#targets');
   drawing.replaceChildren();
   targets.replaceChildren();
-  drawNeck(drawing, columns, width);
+  const fills = drawNeck(drawing, columns, width);
+  const outlines = element(drawing, 'g', {});
   const markers = element(drawing, 'g', {});
   const cells = new Map();
   for (const note of positions) {
@@ -74,25 +79,31 @@ export function renderBoard(svg, instrument, activeId) {
       role: 'button', class: 'hit', 'data-id': note.id, tabindex: note.id === activeId ? 0 : -1,
       'aria-label': `String ${note.string}, fret ${note.fret}, ${note.name}${note.octave}`
     });
-    cells.set(note.id, { x, y, target });
+    const openLabel = note.fret === 0 ? drawing.querySelector(`[data-open="${note.string}"]`) : null;
+    cells.set(note.id, { x, y, target, openLabel });
   }
 
   return function showNotes(state, scale) {
+    const { shapes, active } = patternView(state);
+    drawBoundaries(shapes, state.patterns, cells, fills, outlines, element);
     markers.replaceChildren();
-    for (const [id, { x, y, target }] of cells) {
+    for (const [id, { x, y, target, openLabel }] of cells) {
       const note = byId.get(id);
       const tone = scale.describe(note);
       const selected = state.custom.additions.has(id);
-      const automatic = state.layers.scale && tone.member;
+      const opacity = noteOpacity(state, active, id, tone.member);
+      if (openLabel) openLabel.setAttribute('visibility', opacity ? 'hidden' : 'visible');
+      const automatic = (state.layers.scale || active.has(id)) && tone.member;
       target.setAttribute('aria-pressed', selected);
       target.setAttribute('aria-label', `String ${note.string}, fret ${note.fret}, ${tone.name}${tone.octave}, interval ${tone.degree}${automatic ? ', scale note' : ''}`);
-      if (!selected && !automatic) continue;
-      element(markers, 'circle', { cx: x, cy: y, r: 17, fill: `var(--interval-${tone.offset})`,
+      if (!opacity) continue;
+      const marker = element(markers, 'g', { opacity });
+      element(marker, 'circle', { cx: x, cy: y, r: 17, fill: `var(--interval-${tone.offset})`,
         stroke: selected ? '#fff' : '#160c02', 'stroke-width': selected ? 3 : 2 });
       const lines = labelsFor(tone, state.display.labels);
       lines.forEach((label, index) => {
         const compact = lines.length > 1 || label.length > 2;
-        element(markers, 'text', { x, y: y + (lines.length === 2 ? index * 13 - 6.5 : 0),
+        element(marker, 'text', { x, y: y + (lines.length === 2 ? index * 13 - 6.5 : 0),
           class: compact ? 'label compact' : 'label' }, label);
       });
     }

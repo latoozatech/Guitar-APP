@@ -1,11 +1,13 @@
 import { byId, fretCount } from '../core/fretboard.js';
 import { roots, scales } from '../core/scales.js';
+import { initialPatterns, switchSystem, changePatterns } from './pattern-state.js';
 
 export function initialState() {
   return {
     music: { root: 'A', scale: 'Minor pentatonic', tonality: 'Auto' },
     display: { labels: 'Intervals' },
-    layers: { scale: true },
+    layers: { scale: true, patterns: true },
+    patterns: initialPatterns('Minor pentatonic'),
     instrument: { first: 0, last: fretCount, spacing: 'uniform' },
     custom: { additions: new Set() }
   };
@@ -20,7 +22,17 @@ export function update(state, { type, value }) {
       if (type === 'root' && !roots.has(value)) return state;
       if (type === 'scale' && !scales.has(value)) return state;
       if (type === 'tonality' && !['Auto', 'Major', 'Minor'].includes(value)) return state;
-      return { ...state, music: { ...state.music, [type]: value } };
+      return { ...state, music: { ...state.music, [type]: value },
+        patterns: type === 'scale' ? switchSystem(state.patterns, value) : state.patterns };
+    case 'showPatterns':
+      if (typeof value !== 'boolean') return state;
+      return { ...state, layers: { ...state.layers, patterns: value } };
+    case 'system':
+    case 'pattern':
+    case 'notes':
+    case 'boundaries':
+    case 'style':
+      return { ...state, patterns: changePatterns(state.patterns, state.music.scale, type, value) };
     case 'labels':
       if (!['Notes', 'Intervals', 'Both', 'Colors'].includes(value)) return state;
       return { ...state, display: { ...state.display, labels: value } };
