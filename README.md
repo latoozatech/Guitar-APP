@@ -1,6 +1,6 @@
 # Guitar App
 
-Planning baseline 1.0 \| v0.1 Foundation
+Planning baseline 1.0 \| v0.2 Scales, keys and labels
 
 A tablet-first, offline guitar fretboard explorer for combining scales, patterns, triads, chords and manual notes. Guitar App is a working name.
 
@@ -23,7 +23,11 @@ Tap or click a position to toggle it. Tab into the board, move with the arrow ke
 
 Selections survive spacing, range and window size changes within the session. Narrow the fret range or scroll horizontally when the full neck exceeds the available width. Clear selection also clears positions outside the visible range. Reloading resets the session.
 
-This milestone uses sharp names for accidentals. Key-aware spelling and musical layers follow in later milestones. Offline installation is planned for v0.6.
+## Scales and labels
+
+The app opens in A minor pentatonic with interval labels. Choose a key spelling and one of five scales. Auto follows the scale family, including minor harmony for minor blues. Major and Minor override the harmony readout without changing the practice scale. Chord suggestions come in v0.5.
+
+Choose Notes, Intervals, Both or Colors. The legend pairs each degree with its written note. A white ring marks a manual selection. Changing keys moves the scale while selected positions stay fixed. Turn off Show scale to isolate selections. Tapping a scale tone toggles the ring. Excluding automatic notes is planned for v0.4.
 
 ## Change control
 

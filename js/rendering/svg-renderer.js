@@ -1,5 +1,6 @@
 import { byId, positions, tuning } from '../core/fretboard.js';
 import { layout, rowHeight } from './geometry.js';
+import { labelsFor } from '../core/scales.js';
 
 const inlays = new Set([3, 5, 7, 9, 12, 15, 17, 19, 21, 24]);
 const strings = Object.keys(tuning).map(Number);
@@ -76,13 +77,24 @@ export function renderBoard(svg, instrument, activeId) {
     cells.set(note.id, { x, y, target });
   }
 
-  return function showSelections(selected) {
+  return function showNotes(state, scale) {
     markers.replaceChildren();
     for (const [id, { x, y, target }] of cells) {
-      target.setAttribute('aria-pressed', selected.has(id));
-      if (!selected.has(id)) continue;
-      element(markers, 'circle', { cx: x, cy: y, r: 17, fill: 'var(--note)', stroke: '#160c02', 'stroke-width': 2 });
-      element(markers, 'text', { x, y, class: 'label' }, byId.get(id).name);
+      const note = byId.get(id);
+      const tone = scale.describe(note);
+      const selected = state.custom.additions.has(id);
+      const automatic = state.layers.scale && tone.member;
+      target.setAttribute('aria-pressed', selected);
+      target.setAttribute('aria-label', `String ${note.string}, fret ${note.fret}, ${tone.name}${tone.octave}, interval ${tone.degree}${automatic ? ', scale note' : ''}`);
+      if (!selected && !automatic) continue;
+      element(markers, 'circle', { cx: x, cy: y, r: 17, fill: `var(--interval-${tone.offset})`,
+        stroke: selected ? '#fff' : '#160c02', 'stroke-width': selected ? 3 : 2 });
+      const lines = labelsFor(tone, state.display.labels);
+      lines.forEach((label, index) => {
+        const compact = lines.length > 1 || label.length > 2;
+        element(markers, 'text', { x, y: y + (lines.length === 2 ? index * 13 - 6.5 : 0),
+          class: compact ? 'label compact' : 'label' }, label);
+      });
     }
   };
 }

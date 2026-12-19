@@ -1,36 +1,41 @@
 import { byId, fretCount, position, tuning } from './core/fretboard.js';
 import { initialState, update } from './state/app-state.js';
 import { renderBoard } from './rendering/svg-renderer.js';
+import { deriveScale, roots, scales } from './core/scales.js';
 
 const get = id => document.getElementById(id);
 const svg = get('neck');
 const targets = get('targets');
 let state = initialState();
 let activeId = position(1, 0).id;
-let showSelections;
+let showNotes;
+let scale = deriveScale(state.music);
 
 function redraw() {
   const { first, last } = state.instrument;
   const active = byId.get(activeId);
   const focused = targets.contains(document.activeElement);
   activeId = position(active.string, Math.max(first, Math.min(last, active.fret))).id;
-  showSelections = renderBoard(svg, state.instrument, activeId);
-  showSelections(state.custom.additions);
+  showNotes = renderBoard(svg, state.instrument, activeId);
+  showNotes(state, scale);
   if (focused) targets.querySelector('[tabindex="0"]').focus();
 }
 
 function dispatch(type, value) {
   state = update(state, { type, value });
-  if (type === 'toggle' || type === 'clear') {
+  if (!['first', 'last', 'spacing'].includes(type)) {
+    scale = deriveScale(state.music);
+    syncMusic();
     const selected = state.custom.additions;
-    showSelections(selected);
+    showNotes(state, scale);
     get('count').value = selected.size;
     get('clear').disabled = !selected.size;
     get('notes').replaceChildren(...Array.from(selected, id => {
       const note = byId.get(id);
       const chip = document.createElement('span');
       const pitch = document.createElement('strong');
-      pitch.textContent = note.name + note.octave;
+      const tone = scale.describe(note);
+      pitch.textContent = tone.name + tone.octave;
       chip.append(pitch, `String ${note.string} · Fret ${note.fret}`);
       return chip;
     }));
@@ -43,6 +48,28 @@ function dispatch(type, value) {
     targets.querySelector('[tabindex="0"]').scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 }
+
+function syncMusic() {
+  for (const [key, value] of Object.entries(state.music)) get(key).value = value;
+  get('labels').value = state.display.labels;
+  get('showScale').checked = state.layers.scale;
+  get('harmony').textContent = `Harmony · ${state.music.root} ${scale.harmony.toLowerCase()}`;
+  get('degrees').replaceChildren(...scale.members.map(tone => {
+    const item = document.createElement('span');
+    const badge = document.createElement('b');
+    badge.style.setProperty('--tone', `var(--interval-${tone.offset})`);
+    badge.textContent = tone.degree;
+    item.append(badge, tone.name);
+    return item;
+  }));
+}
+
+for (const root of roots.keys()) get('root').add(new Option(root, root));
+for (const name of scales.keys()) get('scale').add(new Option(name, name));
+for (const key of ['root', 'scale', 'tonality', 'labels']) {
+  get(key).onchange = () => dispatch(key, get(key).value);
+}
+get('showScale').onchange = event => dispatch('showScale', event.target.checked);
 
 function syncControls() {
   const { first, last, spacing } = state.instrument;
@@ -105,6 +132,7 @@ targets.onkeydown = event => {
   target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 };
 
+syncMusic();
 syncControls();
 redraw();
 new ResizeObserver(redraw).observe(get('viewport'));

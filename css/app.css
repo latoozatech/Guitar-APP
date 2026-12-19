@@ -11,7 +11,18 @@
   --wood-center: #442b1d;
   --string: #dec9a5;
   --inlay: #d1cfc2;
-  --note: #ffa526;
+  --interval-0: #ff625d;
+  --interval-1: #ff9584;
+  --interval-2: #ffad56;
+  --interval-3: #58baff;
+  --interval-4: #5bdac8;
+  --interval-5: #c493ff;
+  --interval-6: #f080bb;
+  --interval-7: #61d877;
+  --interval-8: #bbd572;
+  --interval-9: #8ea7ff;
+  --interval-10: #ffd039;
+  --interval-11: #f5eb94;
   --note-text: #1c1103;
   --note-size: 15px;
   --gutter: clamp(12px, 2vw, 36px);
@@ -55,6 +66,17 @@ button[aria-pressed=true] { color: #ffb257; background: var(--accent-dark); bord
 #neck .number { fill: var(--text) }
 #neck .label { fill: var(--note-text); font-size: var(--note-size); font-weight: 750 }
 .hit { fill: transparent; cursor: pointer; outline: none }
+#neck .compact { font-size: 12px }
+.toolbar label, .legend, #degrees, #degrees span {
+  display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+}
+.toolbar label { min-height: 44px }
+.tonality { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 12px }
+#harmony { color: var(--accent); background: var(--accent-dark); padding: 6px 10px; border-radius: 8px }
+input[type=checkbox] { width: 21px; height: 21px; accent-color: var(--accent) }
+.legend { justify-content: space-between; margin: 12px var(--gutter) 0; color: var(--muted) }
+#degrees span { margin-right: 7px; color: var(--text); font-weight: 600 }
+#degrees b { background: var(--tone); color: var(--note-text); border-radius: 50%; width: 30px; line-height: 30px; text-align: center }
 @media (hover:hover) { .hit:hover { fill: #ffb44532 } }
 .hit:focus-visible { stroke: #89daff; stroke-width: 3; fill: #80ceff22 }
 #help { color: var(--muted); text-align: center; font-size: .9rem; padding: 12px var(--gutter) 24px }

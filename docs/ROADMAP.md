@@ -25,6 +25,10 @@ Planning complete enough to start foundation; implementation not started. Each r
 8.  Build horizontal shell and dark theme from approved mockup; clearly mark unavailable controls rather than imply functionality.
 9.  Test touch, mouse, keyboard and resizing; commit/tag working version.
 
+## Future enhancement beyond the MVP
+
+Consider a separate How to tab for control explanations and practice examples. Include how Auto follows the scale and how Major or Minor changes the harmony while keeping the practice notes fixed. Keep this guidance out of the fretboard toolbar.
+
 ## Governance
 
 Build one milestone at a time. Run regression tests before tagging. Document deviations from PRD/UI and resolve material scope changes before coding them. Introduce layer-ready state early even when layers are not yet implemented. Validate musical data before release. Do not treat optional undo/redo or deferred features as MVP blockers.

@@ -1,7 +1,11 @@
 import { byId, fretCount } from '../core/fretboard.js';
+import { roots, scales } from '../core/scales.js';
 
 export function initialState() {
   return {
+    music: { root: 'A', scale: 'Minor pentatonic', tonality: 'Auto' },
+    display: { labels: 'Intervals' },
+    layers: { scale: true },
     instrument: { first: 0, last: fretCount, spacing: 'uniform' },
     custom: { additions: new Set() }
   };
@@ -10,6 +14,19 @@ export function initialState() {
 export function update(state, { type, value }) {
   const instrument = { ...state.instrument };
   switch (type) {
+    case 'root':
+    case 'scale':
+    case 'tonality':
+      if (type === 'root' && !roots.has(value)) return state;
+      if (type === 'scale' && !scales.has(value)) return state;
+      if (type === 'tonality' && !['Auto', 'Major', 'Minor'].includes(value)) return state;
+      return { ...state, music: { ...state.music, [type]: value } };
+    case 'labels':
+      if (!['Notes', 'Intervals', 'Both', 'Colors'].includes(value)) return state;
+      return { ...state, display: { ...state.display, labels: value } };
+    case 'showScale':
+      if (typeof value !== 'boolean') return state;
+      return { ...state, layers: { ...state.layers, scale: value } };
     case 'toggle':
     case 'clear': {
       const additions = new Set(state.custom.additions);
