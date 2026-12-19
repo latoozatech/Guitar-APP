@@ -2,6 +2,7 @@ import { byId, positions, tuning } from '../core/fretboard.js';
 import { layout, rowHeight } from './geometry.js';
 import { labelsFor } from '../core/scales.js';
 import { drawBoundaries } from './pattern-boundaries.js';
+import { ink } from '../state/preferences.js';
 
 const inlays = new Set([3, 5, 7, 9, 12, 15, 17, 19, 21, 24]);
 const strings = Object.keys(tuning).map(Number);
@@ -16,7 +17,7 @@ function element(parent, tag, attributes, text) {
   return node;
 }
 
-function drawNeck(group, columns, width) {
+function drawNeck(group, columns, width, prefs) {
   const start = columns[0].fret ? 0 : columns[0].width;
   for (const fill of ['url(#wood)', 'url(#grain)']) {
     element(group, 'rect', { x: start, width: width - start, height, fill });
@@ -27,7 +28,7 @@ function drawNeck(group, columns, width) {
     if (marked) {
       const dots = fret % 12 === 0 ? [2, 4] : [3];
       for (const line of dots) {
-        element(group, 'circle', { cx: center, cy: line * rowHeight, r: 9,
+        element(group, 'circle', { cx: center, cy: line * rowHeight, r: prefs.dotSize,
           fill: 'var(--inlay)', opacity: .8, stroke: '#fff' });
       }
       element(group, 'rect', { x: center - 16, y: height + 12, width: 32, height: 28,
@@ -35,14 +36,14 @@ function drawNeck(group, columns, width) {
     }
     element(group, 'text', { x: center, y: height + 26, class: marked ? 'number' : '' }, fret);
     if (fret) {
-      element(group, 'rect', { x: x + size - 4, width: 4, height, fill: 'url(#steel)' });
+      element(group, 'rect', { x: x + size - prefs.fretWidth, width: prefs.fretWidth, height, fill: 'url(#steel)' });
     } else if (columns.length > 1) {
       element(group, 'rect', { x: size - 6, width: 6, height, fill: '#f3e6c9' });
     }
   }
   for (const string of strings) {
     const y = row(string);
-    const thickness = 1 + string * .45;
+    const thickness = (1 + string * .45) * prefs.stringWidth / 100;
     const line = { x1: start, x2: width, y1: y, y2: y };
     element(group, 'line', { ...line, stroke: '#120b08', 'stroke-width': thickness + 2, transform: 'translate(0 2)' });
     element(group, 'line', { ...line, stroke: 'var(--string)', 'stroke-width': thickness });
@@ -56,7 +57,7 @@ function drawNeck(group, columns, width) {
   return fills;
 }
 
-export function renderBoard(svg, instrument, activeId) {
+export function renderBoard(svg, instrument, activeId, prefs) {
   const { columns, width } = layout(instrument, svg.parentElement.clientWidth);
   svg.setAttribute('width', width);
   svg.setAttribute('height', height + 50);
@@ -64,7 +65,7 @@ export function renderBoard(svg, instrument, activeId) {
   const targets = svg.querySelector('#targets');
   drawing.replaceChildren();
   targets.replaceChildren();
-  const fills = drawNeck(drawing, columns, width);
+  const fills = drawNeck(drawing, columns, width, prefs);
   const outlines = element(drawing, 'g', {});
   const connections = element(drawing, 'g', {});
   const markers = element(drawing, 'g', {});
@@ -84,7 +85,7 @@ export function renderBoard(svg, instrument, activeId) {
   }
 
   return function showNotes(state, view) {
-    drawBoundaries(view.shapes, state.patterns, cells, fills, outlines, element);
+    drawBoundaries(view.shapes, state.patterns, cells, fills, outlines, element, prefs);
     connections.replaceChildren();
     if (state.triads.display === 'Connected Shapes') {
       for (const { notes } of view.triads) {
@@ -100,38 +101,38 @@ export function renderBoard(svg, instrument, activeId) {
     markers.replaceChildren();
     for (const [id, { x, y, target, openLabel }] of cells) {
       const note = byId.get(id);
-      const { tone, opacity, added, excluded, triad, chord, scaleNote } = view.describe(note);
+      const { tone, opacity, highlighted, added, excluded, triad, chord, scaleNote } = view.describe(note);
       if (openLabel) openLabel.setAttribute('visibility', opacity || excluded ? 'hidden' : 'visible');
       target.setAttribute('aria-disabled', !state.layers.custom);
       target.setAttribute('aria-pressed', added || excluded);
-      const status = [scaleNote && 'scale note', triad && 'triad', chord && 'chord', added && 'added', excluded && 'excluded'];
+      const status = [highlighted && 'highlighted', scaleNote && 'scale note', triad && 'triad', chord && 'chord', added && 'added', excluded && 'excluded'];
       target.setAttribute('aria-label', [`String ${note.string}, fret ${note.fret}, ${tone.name}${tone.octave}, interval ${tone.degree}`, ...status].filter(Boolean).join(', '));
       if (!opacity) continue;
-      const marker = element(markers, 'g', { opacity });
+      const marker = element(markers, 'g', { opacity: opacity * prefs.opacity / 100 });
+      if (highlighted) element(marker, 'path', { d: `M${x - 7} ${y + 26} l7 -6 7 6 Z`, fill: '#fff', stroke: '#111' });
       const custom = added && state.custom.colorMode === 'Custom';
-      const fill = custom ? state.custom.color : `var(--interval-${tone.offset})`;
-      element(marker, 'circle', { cx: x, cy: y, r: triad || chord ? 15 : 17, fill, stroke: '#160c02', 'stroke-width': 2 });
-      if (triad) element(marker, 'circle', { cx: x, cy: y, r: chord ? 15 : 17, fill: 'none', stroke: 'var(--triad)', 'stroke-width': chord ? 2 : 3 });
+      const fill = custom ? state.custom.color : prefs['interval-' + tone.offset];
+      const radius = Math.min(prefs.radius, triad || chord ? 15 : 18);
+      const shape = r => prefs.shape === 'Circle' ? { cx: x, cy: y, r }
+        : { x: x - r, y: y - r, width: 2 * r, height: 2 * r, rx: prefs.shape === 'Square' ? 0 : 7 };
+      const tag = prefs.shape === 'Circle' ? 'circle' : 'rect';
+      element(marker, tag, { ...shape(radius), fill, stroke: prefs.border, 'stroke-width': prefs.borderWidth });
+      if (triad) element(marker, tag, { ...shape(chord ? 15 : 17), fill: 'none', stroke: 'var(--triad)', 'stroke-width': chord ? 2 : 3 });
       if (chord) {
-        const ring = { cx: x, cy: y, r: 18, fill: 'none' };
-        element(marker, 'circle', { ...ring, stroke: '#160c02', 'stroke-width': 3.5 });
-        element(marker, 'circle', { ...ring, stroke: 'var(--chord)', 'stroke-width': 2.5, 'stroke-dasharray': '5 3' });
+        const ring = { ...shape(18), fill: 'none' };
+        element(marker, tag, { ...ring, stroke: '#160c02', 'stroke-width': 3.5 });
+        element(marker, tag, { ...ring, stroke: 'var(--chord)', 'stroke-width': 2.5, 'stroke-dasharray': '5 3' });
       }
-      if (added) element(marker, 'path', { d: `M${x} ${y - 26} l5 5 -5 5 -5 -5 Z`, fill: 'white', stroke: '#111' });
+      if (added) element(marker, 'path', { d: `M${x} ${y - 26} l5 5 -5 5 -5 -5 Z`, fill: prefs.indicator, stroke: '#111' });
       const lines = labelsFor(tone, state.display.labels);
       lines.forEach((label, index) => {
         const compact = lines.length > 1 || label.length > 2;
-        element(marker, 'text', { x, y: y + (lines.length === 2 ? index * 13 - 6.5 : 0),
-          class: 'label' + (compact ? ' compact' : '') + (custom && darkColor(fill) ? ' custom-dark' : '') }, label);
+        const size = Math.min(prefs.labelSize, compact ? Math.floor(radius * .84) : radius + 1);
+        const text = element(marker, 'text', { x, y: y + (lines.length === 2 ? (index - .5) * size : 0),
+          class: 'label' }, label);
+        text.style.fontSize = size + 'px';
+        text.style.fill = prefs.contrast === 'Automatic' ? ink(fill) : prefs['note-text'];
       });
     }
   };
-}
-
-function darkColor(hex) {
-  const [r, g, b] = hex.slice(1).match(/../g).map(pair => {
-    const channel = parseInt(pair, 16) / 255;
-    return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
-  });
-  return .2126 * r + .7152 * g + .0722 * b < .18;
 }

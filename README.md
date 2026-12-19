@@ -1,6 +1,6 @@
 # Guitar App
 
-Planning baseline 1.0 \| v0.5 Chords and voicings
+Planning baseline 1.0 \| v0.6 Appearance, fullscreen and offline access
 
 A tablet-first, offline guitar fretboard explorer for combining scales, patterns, triads, chords and manual notes. Guitar App is a working name.
 
@@ -64,6 +64,18 @@ Shape filters include open, barre, movable, partial and applicable CAGED familie
 Selections stay on their original frets across key, chord and filter changes. Remove an individual selection below the diagrams or use Clear voicings. With several chords selected, Chord root uses the chord currently being browsed. Manual exclusions still hide overlapping markers.
 
 The local library derives 708 voicings from standard-tuning templates across ten qualities and twelve roots. Suggested fingerings are mechanically checked for valid frets, finger numbers and barre consistency. Reach and comfort vary, particularly high on the neck.
+
+## Appearance and practice view
+
+Settings opens the appearance panel. Choose a light or dark interface, then adjust the neck, markers, labels, interval and pattern colors, indicators and fading. Automatic contrast picks light or dark text for each marker. Restore defaults affects appearance only. Appearance saves in local storage on this browser and origin. If storage is blocked, changes last for the session. Musical selections reset when reloading.
+
+Highlight marks all occurrences of a pitch class with a triangle, including positions outside the active scale. Manual exclusions take priority. Zoom expands the fret widths and preserves the selected range. Scroll horizontally to see the rest of the neck. Fullscreen keeps layer switches, patterns, labels and zoom accessible. Use Show controls to reveal the other controls. Browsers without native fullscreen use an in-page compact view.
+
+## Offline use
+
+Open the app on localhost or HTTPS and wait for **Offline ready** before disconnecting. Use the same browser profile and URL for offline access. Use the browser's install option where supported. Clearing site data removes the offline cache and appearance preferences. Installation and physical device behavior vary by browser.
+
+The service worker tries the network first and falls back to its installed files. When publishing changed application files, increment the cache revision in `service-worker.js` and keep the file list current. Close all existing app tabs to let a waiting update activate, then reopen. Run `node --test` to check shell coverage and preference handling.
 
 ## Change control
 

@@ -52,17 +52,17 @@ export function contours(rows, cells, index) {
   return paths;
 }
 
-export function drawBoundaries(shapes, patterns, cells, fills, outlines, element) {
+export function drawBoundaries(shapes, patterns, cells, fills, outlines, element, prefs = { boundaryFade: 10, fill: 24 }) {
   fills.replaceChildren();
   outlines.replaceChildren();
   if (patterns.style === 'Off') return;
   for (const shape of shapes) {
     if (!shape.selected && patterns.boundaries === 'Hide') continue;
-    const opacity = !shape.selected && patterns.boundaries === 'Fade' ? .1 : 1;
+    const opacity = !shape.selected && patterns.boundaries === 'Fade' ? prefs.boundaryFade / 100 : 1;
     const index = patterns.ids.indexOf(shape.id);
     const color = `var(--pattern-${index})`;
     for (const d of contours(shape.rows, cells, index)) {
-      if (patterns.style !== 'Outline') element(fills, 'path', { d, fill: color, opacity: .24 * opacity });
+      if (patterns.style !== 'Outline') element(fills, 'path', { d, fill: color, opacity: prefs.fill / 100 * opacity });
       if (patterns.style !== 'Fill') element(outlines, 'path', {
         d, fill: 'none', stroke: color, 'stroke-width': 2.5, 'stroke-linejoin': 'round', opacity
       });

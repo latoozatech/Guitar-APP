@@ -1,27 +1,41 @@
 import { fretCount } from '../core/fretboard.js';
+import { defaults, validate } from './preferences.js';
 import { initialChords, updateChords } from './chords.js';
 import { transpose } from '../core/transposition.js';
 import { initialTriads, updateTriads, updateCustom } from './layers.js';
 import { roots, scales } from '../core/scales.js';
 import { initialPatterns, switchSystem, changePatterns } from './pattern-state.js';
 
-export function initialState() {
+export function initialState(preferences = defaults) {
   return {
     music: { root: 'A', scale: 'Minor pentatonic', tonality: 'Auto' },
-    display: { labels: 'Intervals', reference: 'Scale', panel: null },
+    preferences,
+    display: { labels: 'Intervals', reference: 'Scale', panel: null, fullscreen: false, highlight: null },
     layers: { scale: true, patterns: true, triads: false, chords: false, custom: true },
     chords: initialChords(),
     triads: initialTriads(),
     patterns: initialPatterns('Minor pentatonic'),
-    instrument: { first: 0, last: fretCount, spacing: 'uniform' },
+    instrument: { first: 0, last: fretCount, spacing: 'uniform', zoom: 100 },
     custom: { additions: new Set(), exclusions: new Set(), mode: 'Keep Position',
-      colorMode: 'Interval', color: '#ffad56', merged: 0 }
+      colorMode: 'Interval', color: preferences.customFill, merged: 0 }
   };
 }
 
 export function update(state, { type, value }) {
   const instrument = { ...state.instrument };
   switch (type) {
+    case 'appearance': {
+      const preferences = validate({ ...state.preferences, ...value });
+      return { ...state, preferences, custom: { ...state.custom, color: preferences.customFill } };
+    }
+    case 'fullscreen':
+      return { ...state, display: { ...state.display, fullscreen: Boolean(value) } };
+    case 'highlight':
+      if (value !== null && (!Number.isInteger(value) || value < 0 || value > 11)) return state;
+      return { ...state, display: { ...state.display, highlight: value } };
+    case 'zoom':
+      if (![100, 125, 150, 175, 200].includes(value)) return state;
+      break;
     case 'root':
     case 'scale':
     case 'tonality':

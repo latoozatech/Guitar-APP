@@ -6,31 +6,45 @@ import { compose } from './rendering/layer-compositor.js';
 import { bindLayers } from './ui/layer-controls.js';
 import { bindChords } from './ui/chord-panel.js';
 import { bindPatterns } from './ui/pattern-controls.js';
+import { loadPreferences, savePreferences, ink } from './state/preferences.js';
+import { bindAppearance, bindWorkspace } from './ui/appearance.js';
 
 const get = id => document.getElementById(id);
 const svg = get('neck');
 const targets = get('targets');
-let state = initialState();
+let state = initialState(loadPreferences());
 let activeId = position(1, 0).id;
 let showNotes;
 let view = compose(state);
 const syncLayers = bindLayers(dispatch);
 const syncChords = bindChords(dispatch);
 const syncPatterns = bindPatterns(dispatch);
+const syncAppearance = bindAppearance(dispatch);
+bindWorkspace(dispatch);
+syncAppearance(state.preferences);
 
 function redraw() {
   const { first, last } = state.instrument;
   const active = byId.get(activeId);
   const focused = targets.contains(document.activeElement);
   activeId = position(active.string, Math.max(first, Math.min(last, active.fret))).id;
-  showNotes = renderBoard(svg, state.instrument, activeId);
+  showNotes = renderBoard(svg, state.instrument, activeId, state.preferences);
   showNotes(state, view);
   if (focused) targets.querySelector('[tabindex="0"]').focus();
 }
 
 function dispatch(type, value) {
+  if (type === 'color') return dispatch('appearance', { customFill: value });
   state = update(state, { type, value });
-  if (!['first', 'last', 'spacing'].includes(type)) {
+  if (type === 'appearance') {
+    syncAppearance(state.preferences);
+    get('saveStatus').textContent = savePreferences(state.preferences) ? 'Saved locally' : 'Storage unavailable · Session only';
+    view = compose(state);
+    syncMusic();
+    redraw();
+    return;
+  }
+  if (!['first', 'last', 'spacing', 'zoom'].includes(type)) {
     view = compose(state);
     syncMusic();
     showNotes(state, view);
@@ -67,6 +81,7 @@ function syncMusic() {
     const item = document.createElement('span');
     const badge = document.createElement('b');
     badge.style.setProperty('--tone', `var(--interval-${tone.offset})`);
+    badge.style.color = ink(state.preferences['interval-' + tone.offset]);
     badge.textContent = tone.degree;
     item.append(badge, tone.name);
     return item;
@@ -74,6 +89,10 @@ function syncMusic() {
 }
 
 for (const root of roots.keys()) get('root').add(new Option(root, root));
+for (let pc = 0; pc < 12; pc++) {
+  const names = [...roots].filter(([, pitch]) => pitch === pc).map(([name]) => name);
+  get('highlight').add(new Option(names.join(' / '), pc));
+}
 for (const name of scales.keys()) get('scale').add(new Option(name, name));
 for (const key of ['root', 'scale', 'tonality', 'labels']) {
   get(key).onchange = () => dispatch(key, get(key).value);

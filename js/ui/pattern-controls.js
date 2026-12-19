@@ -32,6 +32,7 @@ export function bindPatterns(dispatch) {
         button.textContent = id;
         button.setAttribute('aria-label', patterns.system + ' pattern ' + id);
         button.style.setProperty('--color', `var(--pattern-${index})`);
+        button.style.setProperty('--button-ink', `var(--ink-pattern-${index})`);
         button.onclick = () => dispatch('pattern', id);
         return button;
       }));

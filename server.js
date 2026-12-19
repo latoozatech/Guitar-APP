@@ -3,13 +3,16 @@ import { readFile } from 'node:fs/promises';
 
 // Serve only the browser entry point and local application modules.
 createServer(async ({ url }, response) => {
-  const path = url === '/' ? '/index.html' : url;
-  const type = path === '/index.html' ? 'text/html'
+  const path = url.split('?')[0] || '/';
+  const type = path === '/index.html' || path === '/' ? 'text/html'
+    : path === '/manifest.json' ? 'application/manifest+json'
+    : path === '/service-worker.js' ? 'text/javascript'
+    : /^\/assets\/icon-(192|512)\.png$/.test(path) ? 'image/png'
     : /^\/css\/[\w-]+\.css$/.test(path) ? 'text/css'
     : /^\/js\/(?:[\w-]+\/)*[\w-]+\.js$/.test(path) ? 'text/javascript' : null;
   if (type) {
     try {
-      const data = await readFile(new URL('.' + path, import.meta.url));
+      const data = await readFile(new URL(path === '/' ? './index.html' : '.' + path, import.meta.url));
       response.writeHead(200, { 'Content-Type': type + '; charset=utf-8', 'Cache-Control': 'no-store' });
       return response.end(data);
     } catch { /* Missing resource */ }

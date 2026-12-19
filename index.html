@@ -4,6 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Guitar App · Fretboard</title>
+  <meta name="theme-color" content="#13181d">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <script type="module" src="js/offline.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <script type="module" src="js/app.js"></script>
 </head>
@@ -15,9 +20,13 @@
     </svg>
     <h1>Guitar App</h1><span class="section">Fretboard</span>
     <span class="tuning">Standard tuning</span>
+    <span id="offline" role="status"></span>
+    <button id="settings">Settings</button>
+    <button id="controls" hidden>Show controls</button>
+    <button id="fullscreen">Fullscreen</button>
   </header>
   <main>
-    <div class="toolbar">
+    <div class="toolbar music-bar">
       <label>Key <select id="root"></select></label>
       <div class="tonality">
         <label>Tonality
@@ -29,6 +38,7 @@
       </div>
       <label>Scale <select id="scale"></select></label>
       <label>System <select id="system" aria-describedby="availability"></select></label>
+      <label>Highlight <select id="highlight"><option value="">Off</option></select></label>
       <div class="group">Frets
         <select id="first" aria-label="First fret"></select>–<select id="last" aria-label="Last fret"></select>
         <button id="full">Full neck</button>
@@ -51,6 +61,7 @@
       <label><input type="checkbox" id="custom" checked> Custom</label>
       <label>Interval reference <select id="reference"><option value="Scale">Scale root</option><option value="Triad">Triad root</option><option value="Chord">Chord root</option></select></label>
       <label>Labels <select id="labels"><option>Notes</option><option>Intervals</option><option>Both</option><option>Colors</option></select></label>
+      <label>Zoom <select id="zoom"><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="175">175%</option><option value="200">200%</option></select></label>
       <div class="group">Spacing
         <div class="switch" role="group" aria-label="Fret spacing">
           <button id="uniform" aria-pressed="true">Uniform</button>
@@ -67,7 +78,7 @@
               <stop offset="1" stop-color="var(--wood-edge)"/>
             </linearGradient>
             <linearGradient id="steel">
-              <stop stop-color="#706354"/><stop offset=".43" stop-color="#efe4d3"/><stop offset="1" stop-color="#726c64"/>
+              <stop stop-color="#706354"/><stop offset=".43" stop-color="var(--fret)"/><stop offset="1" stop-color="#726c64"/>
             </linearGradient>
             <pattern id="grain" width="610" height="48" patternUnits="userSpaceOnUse">
               <path fill="none" stroke="#ebbb80" opacity=".065" d="M0 4Q85 4 205 9T610 4M0 7Q85 7 205 11T610 7M0 22C300 32 410 12 610 22M0 41Q330 26 610 41"/>
@@ -138,5 +149,10 @@
       </div>
     </section>
   </main>
+  <dialog id="appearance" aria-labelledby="settingsTitle">
+    <div class="summary"><h2 id="settingsTitle">Appearance</h2><button id="closeSettings">Done</button></div>
+    <div id="fields"></div>
+    <div class="summary"><button id="defaults">Restore defaults</button><span id="saveStatus" role="status"></span></div>
+  </dialog>
 </body>
 </html>

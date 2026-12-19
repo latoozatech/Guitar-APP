@@ -101,5 +101,5 @@ export function noteOpacity(state, active, id, member) {
   if (!member) return 0;
   if (!state.layers.patterns) return state.layers.scale ? 1 : 0;
   if (active.has(id)) return 1;
-  return state.layers.scale && state.patterns.notes === 'Fade' ? 0.15 : 0;
+  return state.layers.scale && state.patterns.notes === 'Fade' ? state.preferences.fade / 100 : 0;
 }

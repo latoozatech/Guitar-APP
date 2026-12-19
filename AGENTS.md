@@ -128,7 +128,9 @@ After implementation:
 3. Summarize files created or modified.
 4. Identify known limitations.
 5. Provide instructions for manual validation.
-6. Wait for user approval before advancing to the next
+6. Complete validation and obtain user approval before
+   finalizing the milestone under section 10.
+7. Wait for user approval before advancing to the next
    milestone.
 
 ## 8. Coding standards
@@ -169,12 +171,31 @@ validation.
 ## 10. Git and version control
 
 - Inspect Git status before making changes.
-- Preserve the initial planning baseline.
+- Preserve the initial planning baseline, all project history
+  and all existing tags.
 - Never delete or overwrite unrelated user changes.
-- Do not perform destructive Git operations.
-- Do not commit or push changes without user approval.
-- Recommend descriptive commit messages.
-- Recommend version tags after validated milestones.
+- Never perform destructive Git operations, including force
+  pushes, history rewrites, or moving or deleting existing tags.
+- Never commit, tag or push unapproved changes.
+
+User approval of a completed, validated milestone authorizes
+the following steps for that milestone only.
+
+1. Review the staged diff and commit only the approved changes
+   with a descriptive message.
+2. Create an annotated semantic version tag (`vMAJOR.MINOR.PATCH`)
+   on that commit, for example `v0.6.0` for milestone v0.6.
+3. Confirm the destination is the configured private GitHub
+   repository. Check that every outgoing commit is approved.
+   Push the approved commit to the intended branch and push
+   only the new version tag.
+4. Verify the push succeeded by querying the remote directly.
+   Confirm that the remote branch tip and the commit referenced
+   by the remote tag both match the approved local commit.
+5. Report the commit hash, version tag, remote branch and
+   synchronization status. If a step fails or cannot be verified,
+   report what succeeded and what remains pending. Never claim
+   synchronization without verifying both remote references.
 
 ## 11. Decision-making authority
 

@@ -26,8 +26,9 @@ export function compose(state) {
     const triad = members.has(id);
     const hidden = excluded(id);
     const chord = chordNotes.has(id);
-    const opacity = hidden ? 0 : added || triad || chord ? 1 : noteOpacity(state, active, id, member);
-    return { tone: reference.describe(note), opacity, triad, chord, added, excluded: hidden,
+    const highlighted = note.pitchClass === state.display.highlight && !hidden;
+    const opacity = hidden ? 0 : added || triad || chord || highlighted ? 1 : noteOpacity(state, active, id, member);
+    return { tone: reference.describe(note), opacity, highlighted, triad, chord, added, excluded: hidden,
       scaleNote: member && (state.layers.scale || active.has(id)) };
   }
   return { shapes, triads, describe, excluded, harmony: scale.harmony, legend: scale.members.map(tone =>
