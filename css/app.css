@@ -46,7 +46,9 @@ header, .toolbar, .group, .switch, .summary, #notes { display: flex; align-items
 header, .toolbar { padding-inline: var(--gutter); border-bottom: 1px solid var(--line) }
 header { background: linear-gradient(#191e23, #0e1216); color: var(--accent) }
 h1 { font-size: 1.45rem; color: var(--text); letter-spacing: -.04em }
-.section { margin-left: 3vw; padding: 20px 22px; font-weight: 650; background: linear-gradient(transparent, #fe910018); border-bottom: 3px solid }
+.key-control { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem }
+#root { font-size: 1.38rem; font-weight: 750; color: var(--accent); background: var(--accent-dark); border-color: var(--accent) }
+#root option { color: var(--text) }
 .tuning { margin-left: auto; color: var(--muted); font-size: .92rem }
 .toolbar { flex-wrap: wrap; justify-content: space-between; padding-block: 14px; background: var(--panel); font-weight: 600 }
 button, select {
@@ -137,7 +139,6 @@ output { background: var(--accent-dark); border-radius: 20px; padding: 2px 10px;
 #notes strong { color: var(--accent); margin-right: 8px }
 @media (max-width: 620px) {
   header, .group, .summary { gap: 7px }
-  .section { margin: 0; padding: 15px 6px }
   h1 { font-size: 1.15rem }
   .tuning { display: none }
   button, select { padding-inline: 9px; font-size: .88rem }
@@ -164,9 +165,9 @@ header { flex-wrap: wrap; min-height: 60px }
 #collapsePanel { margin-left: auto }
 .awake { display: flex; align-items: center; gap: 8px; min-height: 44px }
 #awakeStatus { color: var(--muted) }
-.board-only header > :not(#controls), .board-only .toolbar, .board-only .selection,
+.board-only header > :not(#controls, .key-control), .board-only .toolbar, .board-only .selection,
 .board-only .legend, .board-only #help, .board-only #merge { display: none }
-.board-only header { justify-content: flex-end; background: transparent; border: 0 }
+.board-only header { justify-content: space-between; background: transparent; border: 0 }
 .board-only #viewport { margin-top: 0 }
 .board-only main { min-height: calc(100dvh - 64px); display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) }
 :root[data-theme=Light] {
@@ -183,13 +184,26 @@ header { flex-wrap: wrap; min-height: 60px }
 @media (max-width: 1450px), (max-height: 820px) {
   .toolbar { padding-block: 6px; gap: 6px 12px; font-size: .9rem }
   .toolbar :is(button,select) { padding-inline: 8px; font-size: .9rem }
-  .section { padding: 14px }
   #viewport { margin-top: 12px }
 }
-@media (max-width: 900px) {
-  .section, .tuning { display: none }
-  header { padding-block: 7px }
+@media (max-width: 1350px) {
+  .view-bar .detail { display: none }
+  .toolbar, .toolbar .group, .tonality { gap: 6px }
+  .toolbar label { gap: 5px }
+  .toolbar :is(button,select) { padding-inline: 5px }
+  .toolbar input[type=checkbox] { margin: 0 }
+  #system { width: 7.5rem }
+}
+@media (max-width: 1160px) {
+  .tuning { display: none }
   #offline { margin-left: auto }
+  .view-bar label:has(#reference) > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .toolbar :is(button,select) { padding-inline: 4px }
+  #harmony { padding-inline: 5px }
+  .toolbar { padding-inline: 10px }
+}
+@media (max-width: 900px) {
+  header { padding-block: 7px }
   .group { flex-wrap: wrap }
   .options label { flex-wrap: wrap }
   .toolbar { justify-content: flex-start }

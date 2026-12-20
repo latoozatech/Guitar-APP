@@ -59,7 +59,7 @@ test('AT-02: all ranges tile without gaps, maintain minimum size and correct wir
 });
 
 test('all positions toggle independently and survive both spacings and range changes', () => {
-  const original = initialState();
+  const original = update(initialState(), { type: 'last', value: 24 });
   let state = original;
   const act = (type, value) => { state = update(state, { type, value }); };
   for (const { id } of positions) act('toggle', id);

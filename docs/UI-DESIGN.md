@@ -5,7 +5,7 @@ Approved direction: horizontal workspace (Option A), dark charcoal with restrain
 ## Workspace order
 
 1.  Header: working title, Settings, Fullscreen.
-2.  Key dropdown, Tonality Auto/Major/Minor, Scale dropdown, System dropdown, fret count/range.
+2.  Tonality Auto/Major/Minor, Scale dropdown, System dropdown, fret count/range.
 3.  Colored independent pattern buttons, All/None, unselected notes Fade/Hide, unselected boundaries Show/Fade/Hide, boundary style Fill/Outline/Both/Off.
 4.  Interactive six-string fretboard, high E on top, nut left.
 5.  Labels Notes/Intervals/Both/Colors, spacing Uniform/Realistic, zoom, interval reference.
@@ -28,8 +28,8 @@ One marker per position. Fill and label follow selected interval reference (scal
 
 Start with an empty fretboard and the contextual panel collapsed. Custom is on for immediate manual editing. Scale, Patterns, Triads and Chords are off. Show the pattern toolbar when Patterns is enabled. Hide the legend while the board is empty and all automatic layers are off.
 
-Default to Dark, A, Auto, minor pentatonic, Traditional, all patterns selected, 24 frets, uniform spacing, interval labels and scale reference. Use both boundary styles, fade unselected notes to 15% and hide unselected boundaries (10% when faded). Manual key changes keep position. Appearance autosaves. Exact palette is provisional. All 12 interval colors are independent (enharmonic intervals share semitone color). Settings include fretboard, note/label, interval, pattern, triad/chord, custom and fade categories plus restore defaults.
+Default to Dark, A, Auto, minor pentatonic, Traditional, only the first pattern selected, frets 0–15 visible (Full neck extends to 24), uniform spacing, interval labels and scale reference. Use both boundary styles, fade unselected notes to 15% and hide unselected boundaries (10% when faded). Manual key changes keep position. Appearance autosaves. Exact palette is provisional. All 12 interval colors are independent (enharmonic intervals share semitone color). Settings include fretboard, note/label, interval, pattern, triad/chord, custom and fade categories plus restore defaults.
 
 ## Responsive and accessibility
 
-Desktop/large tablet full workspace; smaller tablet and mobile landscape compact controls; portrait horizontal fretboard scrolling. Hide controls works inside and outside fullscreen. Show controls restores the workspace. Enabling a contextual layer opens its panel. Collapse closes it without changing selections. No hover-only functions; keyboard focus and accessible labels; avoid relying on color alone. Verify actual touch target size and readability on hardware. Mockup is not a pixel-exact specification.
+Desktop/large tablet full workspace; smaller tablet and mobile landscape compact controls; portrait horizontal fretboard scrolling. Keep a prominent editable Key selector in the header. Hide controls leaves Key at the top left and Show controls at the right, including in fullscreen. Show controls restores the workspace. Enabling a contextual layer opens its panel. Collapse closes it without changing selections. No hover-only functions; keyboard focus and accessible labels; avoid relying on color alone. Verify actual touch target size and readability on hardware. Mockup is not a pixel-exact specification.

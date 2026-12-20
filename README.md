@@ -27,7 +27,7 @@ Edits survive spacing, range and window size changes within the session. Narrow 
 
 ## Scales and labels
 
-The app opens on an empty fretboard. Tap any position to add a note, enable Show scale for A minor pentatonic, or enable Patterns to reveal the pattern controls and boundaries. Auto follows the scale family, including minor harmony for minor blues. Major and Minor change the harmony and diatonic chord suggestions while keeping the practice scale fixed.
+The app opens on an empty fretboard through fret 15. Tap Full neck to extend it to fret 24. Tap any position to add a note, enable Show scale for A minor pentatonic, or enable Patterns to reveal the pattern controls and boundaries. Auto follows the scale family, including minor harmony for minor blues. Major and Minor change the harmony and diatonic chord suggestions while keeping the practice scale fixed.
 
 Choose Notes, Intervals, Both or Colors. The legend shows the practice scale relative to the selected interval reference. Changing the reference changes colors and labels while keeping the same positions visible.
 
@@ -43,7 +43,7 @@ Traditional position 1 starts at the sixth-string tonic in both families. Positi
 
 Choose any combination or use All and None. A shared position stays bright if any selected pattern includes it. Show scale alone displays the whole scale. Patterns alone displays the selected shapes. With both enabled, the unselected note policy controls the rest of the scale. Boundaries have a separate visibility policy and style.
 
-The session remembers the last system for each scale and selections for each scale/system pair. New scales keep a compatible current system or use the first available one in menu order. New pairs start with all patterns enabled. Changing key preserves the pattern IDs.
+The session remembers the last system for each scale and selections for each scale/system pair. New scales keep a compatible current system or use the first available one in menu order. New pairs start with the first pattern only (1 for Traditional and 3NPS, C for CAGED). Changing key preserves the pattern IDs.
 
 ## Triads and custom notes
 
@@ -73,7 +73,7 @@ Settings opens the appearance panel. Choose a light or dark interface, then adju
 
 Highlight marks all occurrences of a pitch class with a triangle, including positions outside the active scale. Manual exclusions take priority. Zoom ranges from 75% to 200%. Larger markers (up to radius 26) increase spacing and may require scrolling. Tap a note in the lower legend to edit its interval color across keys.
 
-Hide controls leaves the neck and a Show controls button in either windowed or fullscreen mode. Reset view restores frets 0–24, uniform spacing and 100% zoom. It hides overlays and preserves your key, selections, manual edits and appearance.
+Hide controls leaves the neck, an editable Key selector and a Show controls button in either windowed or fullscreen mode. Startup and Reset view use frets 0–15, uniform spacing and 100% zoom. It hides overlays and preserves your key, selections, manual edits and appearance.
 
 Settings → Keep screen awake requests a screen wake lock for this session while the app is visible. Use HTTPS or localhost. Device power settings may interrupt it.
 

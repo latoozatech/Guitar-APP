@@ -15,7 +15,7 @@ export function initialState(preferences = defaults) {
     chords: initialChords(),
     triads: initialTriads(),
     patterns: initialPatterns('Minor pentatonic'),
-    instrument: { first: 0, last: fretCount, spacing: 'uniform', zoom: 100 },
+    instrument: { first: 0, last: 15, spacing: 'uniform', zoom: 100 },
     custom: { additions: new Set(), exclusions: new Set(), mode: 'Keep Position',
       colorMode: 'Interval', color: preferences.customFill, merged: 0 }
   };

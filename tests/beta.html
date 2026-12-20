@@ -47,10 +47,20 @@ async function run(width, height) {
     check(page.scrollWidth <= page.clientWidth + 1, label + ' overflows by ' + (page.scrollWidth - page.clientWidth));
   }
   fits('Workspace');
+  check(get('last').value === '15' && doc.querySelectorAll('#targets .hit').length === 96, 'Initial range');
+  if (width >= 1024) {
+    for (const bar of doc.querySelectorAll('.music-bar,.view-bar')) {
+      check(bar.offsetHeight < 90, bar.className + ' wraps at ' + width);
+    }
+  }
+  get('full').click();
   check(!doc.querySelector('#drawing g[opacity]'), 'Unexpected startup markers');
   check(!get('patternBar').offsetHeight && !get('degrees').offsetHeight, 'Startup overlays visible');
   get('showScale').click();
   get('showPatterns').click();
+  check(doc.querySelectorAll('#patterns [aria-pressed="true"]').length === 1 &&
+    get('patterns').firstElementChild.getAttribute('aria-pressed') === 'true', 'First pattern');
+  get('all').click();
   check(get('patternBar').offsetHeight && get('degrees').offsetHeight, 'Missing enabled layer controls');
   check(doc.querySelectorAll('#targets .hit').length === 150, 'Missing hit areas');
   for (const mode of ['uniform', 'realistic']) {
@@ -138,6 +148,7 @@ async function run(width, height) {
   check(get('neck').getBoundingClientRect().height < normalHeight, 'Zoom out failed');
   get('controls').click();
   check(!get('zoom').offsetWidth && get('controls').offsetWidth, 'Board-only mode');
+  check(get('root').offsetWidth && get('root').getBoundingClientRect().left < 120, 'Key hidden or misplaced');
   get('controls').click();
   get('resetView').click();
   check(get('zoom').value === '100' && !markers().length, 'Reset view');
@@ -147,7 +158,7 @@ async function run(width, height) {
 }
 
 let failures = 0;
-for (const [w,h] of [[1366,768],[1024,768],[768,1024],[844,390],[390,844],[320,640]]) {
+for (const [w,h] of [[1440,900],[1366,768],[1280,800],[1180,820],[1024,768],[768,1024],[844,390],[390,844],[320,640]]) {
   try { await run(w,h); report('PASS ' + w + ' × ' + h); }
   catch (error) { failures++; report('FAIL ' + w + ' × ' + h + ' ' + error.message); }
 }

@@ -90,7 +90,7 @@ function syncMusic() {
     state.layers.scale || state.layers.patterns || state.layers.triads || state.layers.chords ||
     state.display.highlight !== null || (state.layers.custom && state.custom.additions.size > 0)
   );
-  get('harmony').textContent = `Harmony · ${state.music.root} ${view.harmony.toLowerCase()}`;
+  get('harmony').textContent = `${state.music.root} ${view.harmony.toLowerCase()}`;
   get('degrees').replaceChildren(...view.legend.map(tone => {
     const item = document.createElement('label');
     const badge = document.createElement('b');

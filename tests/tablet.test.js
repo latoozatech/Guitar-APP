@@ -9,6 +9,16 @@ const chord = (state, field, choice) => act(state, 'chord', { field, choice });
 const triad = (state, field, choice) => act(state, 'triad', { field, choice });
 const minor = [...library.values()].filter(v => v.pc === 9 && v.quality === 'Minor');
 
+test('start at fret 15 with only pattern 1 and remember subsequent choices', () => {
+  let state = act(initialState(), 'showPatterns', true);
+  assert.equal(state.instrument.last, 15);
+  assert.deepEqual(state.patterns.selected, ['1']);
+  state = act(state, 'pattern', '3');
+  state = act(act(state, 'showPatterns', false), 'showPatterns', true);
+  assert.deepEqual(state.patterns.selected, ['1', '3']);
+  assert.equal(act(act(state, 'last', 24), 'resetView').instrument.last, 15);
+});
+
 test('current-key voicings move with harmony and custom voicings stay fixed', () => {
   let state = chord(initialState(), 'voicing', minor[0].id);
   state = chord(state, 'source', 'Custom');

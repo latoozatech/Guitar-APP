@@ -9,7 +9,7 @@ export function switchSystem(previous, scale, requested) {
     (compatible(scale, previous.system) ? previous.system : systems.find(name => compatible(scale, name)));
   const key = scale + '/' + system;
   const ids = catalog.get(key).map(pattern => pattern.id);
-  return { ...previous, system, ids, selected: previous.memory[key] ?? ids,
+  return { ...previous, system, ids, selected: previous.memory[key] ?? ids.slice(0, 1),
     last: { ...previous.last, [scale]: system } };
 }
 
