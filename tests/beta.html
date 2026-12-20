@@ -83,6 +83,16 @@ async function run(width, height) {
   check(!get('chordsPanel').hidden, 'Chord panel did not open');
   get('voicings').firstElementChild.click();
   fits('Chords');
+  win.scrollTo(0, doc.documentElement.scrollHeight);
+  check(win.scrollY > 0, 'Expected a scrollable chord panel');
+  for (const id of ['root', 'settings', 'resetView', 'controls', 'fullscreen']) {
+    const rect = get(id).getBoundingClientRect();
+    check(doc.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2) === get(id),
+      'Header control unreachable after scrolling: ' + id);
+  }
+  cell('s1-f0').scrollIntoView({ block: 'start' });
+  check(cell('s1-f0').getBoundingClientRect().top >= doc.querySelector('header').getBoundingClientRect().bottom - 1,
+    'Header covers first string');
   const shared = cell('s3-f2');
   const label = shared.getAttribute('aria-label');
   check(['triad','scale note','chord'].every(word => label.includes(word)), 'Layer membership');

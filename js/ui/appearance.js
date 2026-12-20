@@ -59,6 +59,11 @@ export function bindAppearance(dispatch) {
 
 export function bindWorkspace(dispatch) {
   const root = document.documentElement;
+  // Allow focused notes and panels to scroll clear of a wrapping header.
+  const header = document.querySelector('header');
+  const measureHeader = () => root.style.setProperty('--header-height', header.offsetHeight + 'px');
+  measureHeader();
+  new ResizeObserver(measureHeader).observe(header);
   const fullscreen = get('fullscreen');
   const controls = get('controls');
   function setHidden(hidden) {

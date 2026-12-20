@@ -4,7 +4,7 @@ Approved direction: horizontal workspace (Option A), dark charcoal with restrain
 
 ## Workspace order
 
-1.  Header: working title, Settings, Fullscreen.
+1.  Keep the header pinned while the page scrolls. Include Guitar App, Key, Settings, Reset view, Hide controls and Fullscreen. Reserve the current header height when scrolling focused notes into view.
 2.  Tonality Auto/Major/Minor, Scale dropdown, System dropdown, fret count/range.
 3.  Colored independent pattern buttons, All/None, unselected notes Fade/Hide, unselected boundaries Show/Fade/Hide, boundary style Fill/Outline/Both/Off.
 4.  Interactive six-string fretboard, high E on top, nut left.

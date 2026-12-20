@@ -1,7 +1,7 @@
 // Increment for each published shell. Installation is atomic, so a failed
 // download leaves the previous worker and its complete cache available.
 const prefix = 'guitar-fretboard-' + self.registration.scope + '-';
-const version = prefix + '0.9.0-beta.5';
+const version = prefix + '0.9.0-beta.6';
 const files = [
   './', 'index.html', 'manifest.json', 'assets/icon-192.png', 'assets/icon-512.png',
   'css/app.css', 'js/app.js', 'js/offline.js',
