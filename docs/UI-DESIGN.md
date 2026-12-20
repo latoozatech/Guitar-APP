@@ -16,7 +16,7 @@ Approved direction: horizontal workspace (Option A), dark charcoal with restrain
 
 Traditional labels 1–5; CAGED C A G E D; 3NPS 1–7. Buttons indicate active state beyond color. Remember pattern selections per scale/system; changing key transposes without resetting. Disabled incompatible systems explain why; restore previous compatible configuration when returning to a scale. Auto tonality follows scale family (minor blues is minor); explicit tonality overrides harmony only.
 
-Triad tab: root dropdown, quality, link to key, independently selectable root/first/second inversions and string groups 123/234/345/456, All/None, Notes/Connected Shapes. Chord tab: current key/custom source, chord root and quality, Roman numeral suggestions, multiple voicings, shape and region filters, diagrams and optional fingering. Custom tab: visibility, color mode, key-change mode, Clear Added Notes, Restore Excluded Notes, Reset All Manual Changes. Switching tabs does not change musical state.
+Triad tab: Current key or Custom root, independent quality, independently selectable root/first/second inversions and string groups 123/234/345/456, All/None, Notes/Connected Shapes. Chord tab: current key/custom source, chord root and quality, Roman numeral suggestions, multiple voicings, shape and region filters, diagrams and optional fingering. Custom tab: visibility, color mode, key-change mode, Clear Added Notes, Restore Excluded Notes, Reset All Manual Changes. Switching tabs does not change musical state.
 
 Tap hidden/empty/faded position to add; tap manual addition to remove; tap fully visible automatic note to exclude; tap excluded position to restore. Exclusion hides marker across layers while Custom is enabled; pattern contours remain unchanged. Disabling Custom bypasses both overrides without deleting them. Faded-note precedence is a clarified implementation choice to be tested.
 
@@ -32,4 +32,4 @@ Default to Dark, A, Auto, minor pentatonic, Traditional, all patterns selected, 
 
 ## Responsive and accessibility
 
-Desktop/large tablet full workspace; smaller tablet and mobile landscape compact controls; portrait horizontal fretboard scrolling. Fullscreen preserves state and exposes pattern toggles, labels, zoom, layers and reveal-controls action. No hover-only functions; keyboard focus and accessible labels; avoid relying on color alone. Verify actual touch target size and readability on hardware. Mockup is not a pixel-exact specification.
+Desktop/large tablet full workspace; smaller tablet and mobile landscape compact controls; portrait horizontal fretboard scrolling. Hide controls works inside and outside fullscreen. Show controls restores the workspace. Enabling a contextual layer opens its panel. Collapse closes it without changing selections. No hover-only functions; keyboard focus and accessible labels; avoid relying on color alone. Verify actual touch target size and readability on hardware. Mockup is not a pixel-exact specification.

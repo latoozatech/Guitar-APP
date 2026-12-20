@@ -10,9 +10,9 @@ export function initialTriads() {
 
 export function updateTriads(triads, type, value, key) {
   if (type === 'linked' && typeof value === 'boolean') {
-    return { ...triads, linked: value, root: value ? key : triads.root };
+    return { ...triads, linked: value, root: value ? key : triads.customRoot ?? triads.root };
   }
-  if (type === 'root' && !triads.linked && roots.has(value)) return { ...triads, root: value };
+  if (type === 'root' && !triads.linked && roots.has(value)) return { ...triads, root: value, customRoot: value };
   if (type === 'quality' && qualities.has(value)) return { ...triads, quality: value };
   if (type === 'display' && ['Notes', 'Connected Shapes'].includes(value)) return { ...triads, display: value };
   if (type !== 'selectedInversions' && type !== 'stringGroups') return triads;

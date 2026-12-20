@@ -11,7 +11,7 @@ export const colors = {
 };
 export const ranges = {
   fretWidth: [4, 1, 6], stringWidth: [100, 50, 180], dotSize: [9, 0, 12],
-  radius: [17, 13, 18], opacity: [100, 25, 100], borderWidth: [2, 0, 4],
+  radius: [17, 13, 26], opacity: [100, 25, 100], borderWidth: [2, 0, 4],
   labelSize: [15, 11, 18], fade: [15, 1, 95], boundaryFade: [10, 1, 95], fill: [24, 1, 85]
 };
 export const modes = { theme: ['Dark','Light'], shape: ['Circle','Square','Rounded square'],

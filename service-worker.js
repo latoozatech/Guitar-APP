@@ -1,7 +1,7 @@
 // Increment for each published shell. Installation is atomic, so a failed
 // download leaves the previous worker and its complete cache available.
 const prefix = 'guitar-fretboard-' + self.registration.scope + '-';
-const version = prefix + '0.9.0-beta.3';
+const version = prefix + '0.9.0-beta.4';
 const files = [
   './', 'index.html', 'manifest.json', 'assets/icon-192.png', 'assets/icon-512.png',
   'css/app.css', 'js/app.js', 'js/offline.js',
@@ -11,7 +11,8 @@ const files = [
   'js/rendering/pattern-boundaries.js', 'js/rendering/svg-renderer.js',
   'js/state/app-state.js', 'js/state/chords.js', 'js/state/layers.js',
   'js/state/pattern-state.js', 'js/state/preferences.js',
-  'js/ui/appearance.js', 'js/ui/chord-panel.js', 'js/ui/layer-controls.js', 'js/ui/pattern-controls.js'
+  'js/ui/appearance.js', 'js/ui/chord-panel.js', 'js/ui/layer-controls.js', 'js/ui/pattern-controls.js',
+  'js/ui/wake-lock.js'
 ].map(file => new URL(file, self.registration.scope).href);
 
 self.addEventListener('install', event => {

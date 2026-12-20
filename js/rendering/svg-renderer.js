@@ -58,9 +58,15 @@ function drawNeck(group, columns, width, prefs) {
 }
 
 export function renderBoard(svg, instrument, activeId, prefs) {
-  const { columns, width } = layout(instrument, svg.parentElement.clientWidth);
-  svg.setAttribute('width', width);
-  svg.setAttribute('height', height + 50);
+  // Scale the entire SVG below 100% and grow cell spacing with larger markers.
+  // Hit areas, contours and rings share the same coordinate system.
+  const growth = Math.max(1, prefs.radius / 18);
+  const scale = growth * Math.min(1, instrument.zoom / 100);
+  const { columns, width } = layout({ ...instrument, zoom: Math.max(100, instrument.zoom) },
+    svg.parentElement.clientWidth / growth);
+  svg.setAttribute('viewBox', `0 0 ${width} ${height + 50}`);
+  svg.setAttribute('width', width * scale);
+  svg.setAttribute('height', (height + 50) * scale);
   const drawing = svg.querySelector('#drawing');
   const targets = svg.querySelector('#targets');
   drawing.replaceChildren();

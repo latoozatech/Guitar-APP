@@ -8,6 +8,7 @@ import { bindChords } from './ui/chord-panel.js';
 import { bindPatterns } from './ui/pattern-controls.js';
 import { loadPreferences, savePreferences, ink } from './state/preferences.js';
 import { bindAppearance, bindWorkspace } from './ui/appearance.js';
+import { bindWakeLock } from './ui/wake-lock.js';
 
 const get = id => document.getElementById(id);
 const svg = get('neck');
@@ -21,6 +22,7 @@ const syncChords = bindChords(dispatch);
 const syncPatterns = bindPatterns(dispatch);
 const syncAppearance = bindAppearance(dispatch);
 bindWorkspace(dispatch);
+bindWakeLock(get('awake'), get('awakeStatus'));
 syncAppearance(state.preferences);
 
 function redraw() {
@@ -36,6 +38,14 @@ function redraw() {
 function dispatch(type, value) {
   if (type === 'color') return dispatch('appearance', { customFill: value });
   state = update(state, { type, value });
+  if (type === 'resetView') {
+    activeId = position(1, 0).id;
+    syncControls();
+    get('highlight').value = '';
+    get('zoom').value = '100';
+    get('viewport').scrollLeft = 0;
+    redraw();
+  }
   if (type === 'appearance') {
     syncAppearance(state.preferences);
     get('saveStatus').textContent = savePreferences(state.preferences) ? 'Saved locally' : 'Storage unavailable · Session only';
@@ -82,12 +92,19 @@ function syncMusic() {
   );
   get('harmony').textContent = `Harmony · ${state.music.root} ${view.harmony.toLowerCase()}`;
   get('degrees').replaceChildren(...view.legend.map(tone => {
-    const item = document.createElement('span');
+    const item = document.createElement('label');
     const badge = document.createElement('b');
     badge.style.setProperty('--tone', `var(--interval-${tone.offset})`);
     badge.style.color = ink(state.preferences['interval-' + tone.offset]);
     badge.textContent = tone.degree;
-    item.append(badge, tone.name);
+    const picker = document.createElement('input');
+    picker.type = 'color';
+    const key = 'interval-' + tone.offset;
+    picker.value = state.preferences[key];
+    picker.setAttribute('aria-label', `Edit color for ${tone.name}, interval ${tone.degree}`);
+    item.title = picker.getAttribute('aria-label');
+    picker.onchange = () => dispatch('appearance', { [key]: picker.value });
+    item.append(badge, tone.name, picker);
     return item;
   }));
 }

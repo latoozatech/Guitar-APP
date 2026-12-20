@@ -70,12 +70,14 @@ export function bindChords(dispatch) {
       button.setAttribute('aria-pressed', i === chords.degree);
     });
     get('fingers').checked = chords.fingers;
-    get('clearChords').disabled = !chords.selected.size;
+    get('clearChords').disabled = !chords.selected.size && !chords.parked.length;
     const records = choices(state);
     get('chordName').textContent = name + ' · ' + records.length + (records.length === 1 ? ' voicing' : ' voicings');
     get('overlayStatus').textContent = chords.selected.size
       ? chords.selected.size + (layers.chords ? ' selected' : ' selected · Overlay hidden')
       : 'Choose a diagram';
+    if (chords.parked.length) get('overlayStatus').textContent +=
+      ' · ' + chords.parked.length + ' temporarily unavailable in this key';
     const list = get('voicings');
     const signature = JSON.stringify([name, chords.fingers, records.map(v => v.id)]);
     if (signature !== lastList) {
@@ -98,7 +100,7 @@ export function bindChords(dispatch) {
     selected.replaceChildren();
     if (chords.selected.size) {
       selected.append('Selected');
-      for (const [id, title] of chords.selected) {
+      for (const [id, { title }] of chords.selected) {
         const button = document.createElement('button');
         const label = title + ' · ' + fretLabel(library.get(id));
         button.textContent = label + '  ×';

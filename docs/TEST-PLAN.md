@@ -87,6 +87,9 @@ Edge frame sizes in CSS pixels were 1366×768, 1024×768, 768×1024, 844×390, 3
 
 ### Remaining release checks
 
+- Check radius 26 at 75% and 100%, edit a legend color and verify it in Settings after reload. Try Hide controls and Show controls in both fullscreen and normal mode.
+- Switch Am to Bm and back with Current key, then verify a Custom chord stays fixed. Check triad root switching, automatic panel opening, Collapse and Reset view. Restore hidden edits by enabling Custom Notes.
+- On HTTPS enable Keep screen awake, wait past the tablet timeout, switch away and back, then disable it and confirm normal sleep resumes.
 - Test a physical tablet in both orientations, including touch at the nut and fret 24, scrolling, dense overlaps, both themes and fullscreen.
 - Install the PWA from a supported secure origin, launch offline, then check a version update with saved colors. Close older app tabs to allow a waiting service worker to activate.
 - Check screen-reader announcements and physical keyboard navigation on target hardware. Review representative transposed chord and triad fingerings on an instrument.

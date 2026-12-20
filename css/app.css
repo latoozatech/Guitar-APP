@@ -77,7 +77,7 @@ button[aria-pressed=true] { color: #ffb257; background: var(--accent-dark); bord
 #neck .label { fill: var(--note-text); font-size: var(--note-size); font-weight: 750 }
 .hit { fill: transparent; cursor: pointer; outline: none }
 #neck .compact { font-size: 12px }
-.toolbar label, .legend, #degrees, #degrees span {
+.toolbar label, .legend, #degrees, #degrees label {
   display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
 }
 .toolbar label { min-height: 44px }
@@ -99,7 +99,10 @@ button[aria-pressed=true] { color: #ffb257; background: var(--accent-dark); bord
 #harmony { color: var(--accent); background: var(--accent-dark); padding: 6px 10px; border-radius: 8px }
 input[type=checkbox] { width: 21px; height: 21px; accent-color: var(--accent) }
 .legend { justify-content: space-between; margin: 12px var(--gutter) 0; color: var(--muted) }
-#degrees span { margin-right: 7px; color: var(--text); font-weight: 600 }
+#degrees label { position: relative; margin-right: 7px; color: var(--text); font-weight: 600; min-height: 44px }
+#degrees input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer }
+#degrees label:focus-within { outline: 2px solid var(--accent); border-radius: 6px }
+#degrees label:hover { text-decoration: underline }
 #degrees b { background: var(--tone); color: var(--note-text); border-radius: 50%; width: 30px; line-height: 30px; text-align: center }
 @media (hover:hover) { .hit:hover { fill: #ffb44532 } }
 .hit:focus-visible { stroke: #89daff; stroke-width: 3; fill: #80ceff22 }
@@ -158,8 +161,14 @@ header { flex-wrap: wrap; min-height: 60px }
 #fields input[type=color] { width: 70px; border: none; background: none }
 #fields summary { cursor: pointer; padding: 14px 0; color: var(--accent); font-weight: 650; border-top: 1px solid var(--line) }
 .full { overflow: auto }
-.compact .music-bar, .compact .pattern-bar label, .compact #help, .compact .section, .compact .selection { display: none }
-.compact #viewport { margin-top: 10px }
+#collapsePanel { margin-left: auto }
+.awake { display: flex; align-items: center; gap: 8px; min-height: 44px }
+#awakeStatus { color: var(--muted) }
+.board-only header > :not(#controls), .board-only .toolbar, .board-only .selection,
+.board-only .legend, .board-only #help, .board-only #merge { display: none }
+.board-only header { justify-content: flex-end; background: transparent; border: 0 }
+.board-only #viewport { margin-top: 0 }
+.board-only main { min-height: calc(100dvh - 64px); display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) }
 :root[data-theme=Light] {
   color-scheme: light; --background: #edf0f3; --panel: #fff; --line: #c4cbd3;
   --text: #17202b; --muted: #485665; --accent: #a64400; --accent-dark: #ffead7;

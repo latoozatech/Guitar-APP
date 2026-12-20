@@ -61,23 +61,25 @@ export function bindWorkspace(dispatch) {
   const root = document.documentElement;
   const fullscreen = get('fullscreen');
   const controls = get('controls');
+  function setHidden(hidden) {
+    root.classList.toggle('board-only', hidden);
+    controls.textContent = hidden ? 'Show controls' : 'Hide controls';
+    controls.setAttribute('aria-expanded', !hidden);
+  }
   function sync(enabled) {
     root.classList.toggle('full', enabled);
-    root.classList.toggle('compact', enabled);
-    controls.hidden = !enabled;
-    controls.textContent = 'Show controls';
+    setHidden(false);
     fullscreen.textContent = enabled ? 'Exit fullscreen' : 'Fullscreen';
     dispatch('fullscreen', enabled);
   }
-  controls.onclick = () => {
-    controls.textContent = root.classList.toggle('compact') ? 'Show controls' : 'Hide controls';
-  };
+  controls.onclick = () => setHidden(!root.classList.contains('board-only'));
+  get('resetView').onclick = () => dispatch('resetView');
   document.addEventListener('fullscreenchange', () => sync(Boolean(document.fullscreenElement)));
   fullscreen.onclick = async () => {
     if (document.fullscreenElement) return document.exitFullscreen();
     if (root.classList.contains('full')) return sync(false);
     try { await root.requestFullscreen(); }
-    catch { sync(true); } // In-page focus mode on browsers without native fullscreen.
+    catch { sync(true); setHidden(true); }
   };
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !document.fullscreenElement && !get('appearance').open) sync(false);

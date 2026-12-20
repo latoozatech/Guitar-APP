@@ -47,7 +47,7 @@ The session remembers the last system for each scale and selections for each sca
 
 ## Triads and custom notes
 
-Open either panel below the fretboard. Press its heading again to collapse. Layer checkboxes control visibility independently. Triads start linked to the key with Minor quality, root position and strings 1–2–3. Unlink to choose a separate root. Quality stays independent. Combine any inversions and adjacent string groups. The green ring identifies a triad tone. Connected Shapes joins adjacent visible endpoints of each voicing.
+Enabling Triads, Chords or Custom Notes opens its panel. Tap Collapse or the tab again to close it. Layer checkboxes control visibility independently. Triads start linked to the key with Minor quality, root position and strings 1–2–3. Choose Custom for a separate root or Current key to follow the main key. Quality stays independent. Combine any inversions and adjacent string groups. The green ring identifies a triad tone. Connected Shapes joins adjacent visible endpoints of each voicing.
 
 The generator uses close voicings inside one octave, one of each tone and a maximum four-fret difference including open strings. The lowest MIDI pitch determines inversion. This is a reach estimate and individual comfort varies.
 
@@ -63,7 +63,7 @@ Diagrams run from low E on the left to high E on the right. × means muted and �
 
 Shape filters include open, barre, movable, partial and applicable CAGED families. Numbered regions filter by the lowest sounding fret position (including zero). Visible range requires every sounding string to fit. Scroll horizontally for more diagrams. Some combinations have no matching shape.
 
-Selections stay on their original frets across key, chord and filter changes. Remove an individual selection below the diagrams or use Clear voicings. With several chords selected, Chord root uses the chord currently being browsed. Manual exclusions still hide overlapping markers.
+Current key selections follow their Roman numeral when harmony changes. The app prefers the original shape, then a similar voicing. Extra shapes without a distinct match are temporarily hidden and return when available. Custom selections stay on their original frets. Remove an individual selection below the diagrams or use Clear voicings. With several chords selected, Chord root uses the chord currently being browsed. Manual exclusions still hide overlapping markers.
 
 The local library derives 708 voicings from standard-tuning templates across ten qualities and twelve roots. Suggested fingerings are mechanically checked for valid frets, finger numbers and barre consistency. Reach and comfort vary, particularly high on the neck.
 
@@ -71,7 +71,11 @@ The local library derives 708 voicings from standard-tuning templates across ten
 
 Settings opens the appearance panel. Choose a light or dark interface, then adjust the neck, markers, labels, interval and pattern colors, indicators and fading. Automatic contrast picks light or dark text for each marker. Restore defaults affects appearance only. Appearance saves in local storage on this browser and origin. If storage is blocked, changes last for the session. Musical selections reset when reloading.
 
-Highlight marks all occurrences of a pitch class with a triangle, including positions outside the active scale. Manual exclusions take priority. Zoom expands the fret widths and preserves the selected range. Scroll horizontally to see the rest of the neck. Fullscreen keeps layer switches, patterns, labels and zoom accessible. Use Show controls to reveal the other controls. Browsers without native fullscreen use an in-page compact view.
+Highlight marks all occurrences of a pitch class with a triangle, including positions outside the active scale. Manual exclusions take priority. Zoom ranges from 75% to 200%. Larger markers (up to radius 26) increase spacing and may require scrolling. Tap a note in the lower legend to edit its interval color across keys.
+
+Hide controls leaves the neck and a Show controls button in either windowed or fullscreen mode. Reset view restores frets 0–24, uniform spacing and 100% zoom. It hides overlays and preserves your key, selections, manual edits and appearance.
+
+Settings → Keep screen awake requests a screen wake lock for this session while the app is visible. Use HTTPS or localhost. Device power settings may interrupt it.
 
 ## Offline use
 

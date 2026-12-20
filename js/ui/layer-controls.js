@@ -6,14 +6,29 @@ export function bindLayers(dispatch) {
   for (const name of roots.keys()) get('triadRoot').add(new Option(name, name));
   for (const name of qualities.keys()) get('quality').add(new Option(name, name));
   const visibility = { triads: 'triadVisible', custom: 'customVisible', chords: 'chordVisible' };
+  function revealPanel(id) {
+    const panel = get(id + 'Panel');
+    if (!panel.hidden) (panel.querySelector('#voicings') ?? [...panel.querySelectorAll('.options')].at(-1)).scrollIntoView({ block: 'nearest' });
+  }
+  get('collapsePanel').onclick = () => {
+    const tab = document.querySelector('.summary [aria-expanded="true"]');
+    tab?.click();
+    tab?.focus();
+  };
   for (const id of Object.keys(visibility)) {
     get(id + 'Tab').onclick = () => {
       dispatch('panel', id);
-      const panel = get(id + 'Panel');
-      if (!panel.hidden) (panel.querySelector('#voicings') ?? [...panel.querySelectorAll('.options')].at(-1)).scrollIntoView({ block: 'nearest' });
+      revealPanel(id);
     };
-    get(id).onchange = event => dispatch(id, event.target.checked);
-    get(visibility[id]).onchange = get(id).onchange;
+    get(id).onchange = event => {
+      const enabled = event.target.checked;
+      dispatch(id, enabled);
+      if (enabled) {
+        if (get(id + 'Panel').hidden) dispatch('panel', id);
+        revealPanel(id);
+      }
+    };
+    get(visibility[id]).onchange = event => dispatch(id, event.target.checked);
   }
   for (const id of ['clear', 'restore', 'reset']) get(id).onclick = () => dispatch(id);
   for (const id of ['mode', 'colorMode', 'color', 'reference']) {
@@ -22,7 +37,7 @@ export function bindLayers(dispatch) {
   const triad = (field, choice) => dispatch('triad', { field, choice });
   const fields = { triadRoot: 'root', quality: 'quality', triadDisplay: 'display' };
   for (const [id, field] of Object.entries(fields)) get(id).onchange = e => triad(field, e.target.value);
-  get('linked').onchange = e => triad('linked', e.target.checked);
+  get('triadSource').onchange = e => triad('linked', e.target.value === 'Key');
   const choices = { selectedInversions: inversions, stringGroups: groups };
   for (const [field, values] of Object.entries(choices)) {
     for (const choice of [...values, 'All', 'None']) {
@@ -40,7 +55,8 @@ export function bindLayers(dispatch) {
       get(id + 'Tab').setAttribute('aria-expanded', display.panel === id);
       get(id + 'Panel').hidden = display.panel !== id;
     }
-    get('linked').checked = triads.linked;
+    get('collapsePanel').hidden = !display.panel;
+    get('triadSource').value = triads.linked ? 'Key' : 'Custom';
     get('triadRoot').disabled = triads.linked;
     for (const [id, field] of Object.entries(fields)) get(id).value = triads[field];
     for (const field of Object.keys(choices)) {

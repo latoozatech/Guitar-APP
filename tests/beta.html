@@ -20,7 +20,11 @@ const results = document.querySelector('#results');
 const lines = [];
 const report = text => { lines.push(text); results.textContent = lines.join('\n'); };
 const check = (value, description) => { if (!value) throw Error(description); };
-const paint = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+// Headless browsers can suspend animation frames. Layout reads still force reflow.
+const paint = () => new Promise(resolve => {
+  const fallback = setTimeout(resolve, 200);
+  requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(fallback); resolve(); }));
+});
 
 async function run(width, height) {
   frame.width = width;
@@ -62,11 +66,11 @@ async function run(width, height) {
     fits(mode);
   }
   get('triads').click();
-  get('triadsTab').click();
+  check(!get('triadsPanel').hidden, 'Triad panel did not open');
   change('triadDisplay', 'Connected Shapes');
   fits('Triads');
-  get('chordsTab').click();
   get('chords').click();
+  check(!get('chordsPanel').hidden, 'Chord panel did not open');
   get('voicings').firstElementChild.click();
   fits('Chords');
   const shared = cell('s3-f2');
@@ -82,7 +86,7 @@ async function run(width, height) {
   get('custom').click();
   check(markers().length === total && links() === connected, 'Bypass');
   get('custom').click();
-  get('customTab').click();
+  check(!get('customPanel').hidden, 'Custom panel did not open');
   fits('Custom notes');
   get('restore').click();
   change('scale', 'Major');
@@ -126,6 +130,19 @@ async function run(width, height) {
   for (const section of doc.querySelectorAll('#fields details')) section.open = true;
   check(get('appearance').scrollWidth <= get('appearance').clientWidth + 1, 'Settings overflow');
   get('closeSettings').click();
+  get('collapsePanel').click();
+  check(get('triadsPanel').hidden, 'Collapse failed');
+  change('zoom', '100');
+  const normalHeight = get('neck').getBoundingClientRect().height;
+  change('zoom', '75');
+  check(get('neck').getBoundingClientRect().height < normalHeight, 'Zoom out failed');
+  get('controls').click();
+  check(!get('zoom').offsetWidth && get('controls').offsetWidth, 'Board-only mode');
+  get('controls').click();
+  get('resetView').click();
+  check(get('zoom').value === '100' && !markers().length, 'Reset view');
+  get('custom').click();
+  check(cell('s2-f6').getAttribute('aria-pressed') === 'true', 'Lost edits on reset');
   check(doc.querySelectorAll('#targets [tabindex="0"]').length === 1, 'Roving tab stop');
 }
 
