@@ -185,8 +185,8 @@ the following steps for that milestone only.
    with a descriptive message.
 2. Create an annotated semantic version tag (`vMAJOR.MINOR.PATCH`)
    on that commit, for example `v0.6.0` for milestone v0.6.
-3. Confirm the destination is the configured private GitHub
-   repository. Check that every outgoing commit is approved.
+3. Confirm the destination is the public GitHub repository
+   `latoozatech/Guitar-APP`. Check that every outgoing commit is approved.
    Push the approved commit to the intended branch and push
    only the new version tag.
 4. Verify the push succeeded by querying the remote directly.
