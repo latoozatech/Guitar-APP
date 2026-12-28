@@ -1,6 +1,6 @@
 # Development roadmap — v1.0
 
-Planning complete enough to start foundation; implementation not started. Each release is a working, independently testable increment. No calendar estimates assumed.
+See [development status](DEVELOPMENT-STATUS.md) for the active milestone and remaining checks. Each release is a working, independently testable increment. No calendar estimates assumed.
 
 | Release | Scope                                                                                                                                    | Exit gate                                                          |
 |---------|------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------|

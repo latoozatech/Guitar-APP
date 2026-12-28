@@ -13,8 +13,11 @@ without introducing unnecessary complexity or scope changes.
 
 ## 2. Required project references
 
-Before implementing any feature, review:
+At the start of every development session, review these references
+before implementing any feature. Read the session handoff first.
 
+- HANDOFF.md
+- docs/DEVELOPMENT-STATUS.md
 - README.md
 - docs/PRD.md
 - docs/UI-DESIGN.md
@@ -223,9 +226,11 @@ Document significant assumptions and technical decisions.
 
 ## 12. Current development milestone
 
-Start with v0.1 — Foundation.
+Use docs/DEVELOPMENT-STATUS.md to identify the active milestone
+and remaining checks. Verify the recorded state against Git before
+resuming work. Follow docs/ROADMAP.md for milestone exit criteria.
 
-The initial release must focus on:
+The completed v0.1 Foundation baseline includes:
 
 - Modular project foundation.
 - Basic application state.
@@ -255,3 +260,91 @@ Clearly distinguish between:
 - Proposed future improvements.
 
 Never claim that tests passed unless they were actually run.
+
+## 14. Project continuity and session handoff
+
+### Project continuity
+
+Treat the repository and approved documentation as authoritative.
+At every session start, review AGENTS.md, then HANDOFF.md,
+docs/DEVELOPMENT-STATUS.md and docs/ROADMAP.md. Complete the review
+required by section 2. Before modifying files, inspect Git status,
+the current branch, the latest commit (HEAD), tags,
+recent history, staged and unstaged diffs and untracked files. Compare
+them with the handoff before editing. Preserve existing work and
+distinguish it from new changes. If a record is missing or stale,
+reconstruct only what the repository and available evidence support.
+Flag uncertainty and follow section 2 for material conflicts.
+Identify discrepancies between documentation and implementation.
+Preserve approved requirements, architecture and product decisions.
+Use existing evidence to avoid unnecessarily repeating completed work.
+
+### Development discipline
+
+Stay within approved scope. In addition to section 11, obtain approval
+before significant scope changes, architectural changes, new paid
+services or irreversible operations. Section 10's prohibitions still apply.
+Keep solutions simple and prioritize functional milestones over cosmetic
+refinements unless the user requests otherwise. Distinguish implemented,
+partially implemented, tested, simulated and unverified functionality.
+Support every completion claim with evidence.
+
+### Progress tracking
+
+Maintain docs/DEVELOPMENT-STATUS.md for milestone progress, completed
+behavior, limitations, open decisions, verified results and remaining
+release gates. Update it when those facts change. Link to the existing
+requirements, design, architecture, roadmap and test plan instead of
+copying them. Record approved decisions in the relevant source document
+and dated test evidence in the test plan. Distinguish prior results,
+current runs, failures and checks still pending.
+Update progress after each meaningful milestone. Report which approved
+requirements and acceptance criteria are satisfied and what remains.
+Version numbers and task counts alone cannot establish readiness.
+Assess prototype, MVP, beta and production readiness separately.
+State the assumptions behind completion estimates. Record outstanding
+tests, blockers, technical debt and unresolved decisions.
+
+### Session handoff
+
+Refresh HANDOFF.md at meaningful checkpoints and whenever work pauses,
+without waiting for a request. Keep the snapshot concise and link to
+existing documentation. Make recovery possible after unexpected session
+termination, IDE closure, usage limits or a device switch. Flag any
+local-only work that another device would need.
+
+Record the date, current version, branch, latest commit, synchronization
+status, uncommitted changes and affected paths, completed and unfinished
+work, test results, blockers, pending approvals and the exact next action.
+Include any running processes needed to resume. Never include secrets.
+
+### Git and version control
+
+Follow the established branching and versioning strategy and section 10.
+Never discard uncommitted changes without authorization. Review the staged
+changes before committing. Exclude credentials, secrets, temporary
+attachments and unrelated generated files. Do not commit or push
+unverified changes without explicit authorization. Report which changes
+are local only, committed locally or pushed.
+
+### Command approvals and security
+
+Prefer workspace-local operations and existing approved development tools.
+Group related operations when appropriate to reduce approval interruptions.
+For commands requiring approval, explain their purpose and expected effects.
+Preserve sandbox, permission and security safeguards. Never circumvent
+approval requirements.
+
+### Session completion
+
+Before concluding a milestone, update the handoff and relevant development
+documents. Summarize completed work, verification results and outstanding
+issues. Identify the exact recommended next action. Wait for approval
+before expanding the scope or moving to another milestone.
+
+Before handing off, recheck Git status and documentation links. Identify
+local-only work, report the last verified remote state and distinguish
+deployment from source synchronization. Carry forward unresolved items
+until verified or explicitly deferred. A handoff never grants approval
+to change scope, advance milestones, commit, tag or push. Follow sections
+7 and 10 and the user's current instructions.

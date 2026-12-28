@@ -6,6 +6,7 @@ A tablet-first, offline guitar fretboard explorer for combining scales, patterns
 
 ## Start here
 
+- [Session handoff](HANDOFF.md) and [development status](docs/DEVELOPMENT-STATUS.md)
 - [Product requirements](docs/PRD.md)
 - [Interface design](docs/UI-DESIGN.md)
 - [Architecture](docs/ARCHITECTURE.md)
@@ -88,7 +89,7 @@ The service worker tries the network first and falls back to its installed files
 The expected project URL is `https://latoozatech.github.io/Guitar-APP/`. Preserve capitalization and the trailing slash. The app uses relative browser assets and ES modules. The manifest identity, launch URL and worker scope resolve inside the project directory. No build step or Node process is needed on GitHub Pages.
 
 1. Run `node --test` and `node server.js`. Check both [local root](http://127.0.0.1:8000/) and [Pages preview](http://127.0.0.1:8000/Guitar-APP/).
-2. Before publishing, confirm the repository plan supports Pages for private repositories and review site visibility. A private repository can produce a publicly accessible site. See [GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+2. The repository and Pages site are public. Review the files included in the site before publishing. See [GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 3. After release approval, use Settings → Pages → Deploy from a branch, select `master` and `/ (root)`, and save. The root `_config.yml` excludes local tooling, tests, planning documents and reference artwork from branch publishing. Future pushes to that branch can update the website.
 4. Enable [Enforce HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https) and complete the hosted checks in [the test plan](docs/TEST-PLAN.md). The hosted origin needs its own initial online visit and has separate browser storage from localhost.
 

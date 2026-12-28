@@ -55,8 +55,8 @@ Run `node --test tests/deployment.test.js tests/offline.test.js` followed by `no
 | Manifest and icons | Standalone display, app ID, scope and start URL resolve to the mount. Both PNG icons have their declared 192 and 512 pixel dimensions. | Passed at both simulated scopes. |
 | Offline and updates | Every shell resource including query-string variants is available offline. Unrelated scopes are untouched. Incomplete installs never replace the working cache. | Passed in the worker tests. |
 | Browser preview | Open `http://127.0.0.1:8000/Guitar-APP/`, wait for Offline ready, stop the server, verify refusal and reload normally. | Edge on Windows offered installation and loaded the fretboard offline with the server stopped. Server restarted. |
-| Hosted HTTPS | Open `https://latoozatech.github.io/Guitar-APP/`. Confirm HTTPS, no mixed content, missing assets or module errors, and worker URL and scope ending in `/Guitar-APP/service-worker.js` and `/Guitar-APP/`. Check excluded files are absent. | Pending publication. |
-| Installed app | Install from the hosted URL, inspect the icon, launch standalone offline and exercise layers. After updating, close old tabs, reopen and verify the new cache and saved colors. | Pending publication and device validation. |
+| Hosted HTTPS | Open `https://latoozatech.github.io/Guitar-APP/`. Confirm HTTPS, no mixed content, missing assets or module errors, and worker URL and scope ending in `/Guitar-APP/service-worker.js` and `/Guitar-APP/`. Check excluded files are absent. | 2026-12-27 HTTP check passed for the entry point and worker (200, beta.6 worker source). Browser, scope and exclusion checks pending. |
+| Installed app | Install from the hosted URL, inspect the icon, launch standalone offline and exercise layers. After updating, close old tabs, reopen and verify the new cache and saved colors. | Device installation, offline launch and update pending. |
 
 ## Musical test matrix
 
@@ -84,6 +84,11 @@ Local v0.9 candidate based on v0.6.0 (`617726a`). Windows build 26300, Microsoft
 | AT-23, 24, 36, 38 | Appearance survives reload, offline shell loads and fullscreen controls work | Earlier v0.6 Edge check passed with server stopped. Beta cache inventory, offline fallback and failed installation passed in Node. Installed update on hardware remains pending. |
 
 Edge frame sizes in CSS pixels were 1366×768, 1024×768, 768×1024, 844×390, 390×844 and 320×640. Each completed the full browser suite. These runs check geometry and interactions. They do not establish physical playability or visual comfort.
+
+### Beta.6 validation record
+
+- 2026-12-20, local headless Edge, `tests/beta.html` at `16c4d70`. All nine viewport runs passed. The six earlier sizes were joined by 1440×900, 1280×800 and 1180×820. Checks include initial range, pattern selection, tablet toolbar wrapping, pinned header access and first-string clearance.
+- 2026-12-27, Windows, Node 24.21.0, `node --test` at the same application revision. 43 passed, 0 failed, 0 skipped. The HTTPS checks above inspected responses only.
 
 ### Remaining release checks
 

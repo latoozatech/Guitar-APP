@@ -1,6 +1,7 @@
 # GitHub Pages branch publishing from the repository root.
 exclude:
   - AGENTS.md
+  - HANDOFF.md
   - README.md
   - docs
   - tests
